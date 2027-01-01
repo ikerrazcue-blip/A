@@ -1,6 +1,6 @@
 # Nombre|alias|gramos por unidad|medidas|Alimento:g,...|peso final del plato
 Café con leche|cafe con leche;cortado;cafe latte|200|taza:200,vaso:200|Café solo:50,Leche semidesnatada:150|200
-Tortilla de patatas|tortilla de patata;tortilla española;pincho de tortilla|130|pincho:130,porcion:130,trozo:130|Patata cocida:500,Huevo:300,Cebolla:100,Aceite de oliva:50|900
+Tortilla de patatas|tortilla de patata;tortilla española;pincho de tortilla|130|pincho:130,porcion:130,trozo:130,entera:600|Patata cocida:500,Huevo:300,Cebolla:100,Aceite de oliva:50|900
 Gazpacho|gazpacho|250|vaso:200,plato:250,bol:250|Tomate:700,Pepino:100,Pimiento verde:60,Ajo:3,Aceite de oliva:40,Pan blanco de barra:40|1000
 Pan con tomate|pan con tomate;tostada con tomate;pan tumaca|85||Tostada de pan:40,Tomate:40,Aceite de oliva:5|85
 Paella de pollo|paella|350|plato:350|Arroz blanco cocido:600,Muslo de pollo crudo:300,Pimiento rojo:80,Judías verdes cocidas:80,Salsa de tomate:60,Aceite de oliva:50|1100

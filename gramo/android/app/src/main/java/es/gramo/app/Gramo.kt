@@ -20,7 +20,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.math.roundToInt
 
-enum class Pantalla { HOY, PROGRESO, ANOTAR, MENU, AJUSTES, DATOS }
+enum class Pantalla { HOY, PROGRESO, COACH, ANOTAR, MENU, AJUSTES, DATOS }
 class Aviso(val texto: String, val deshacer: (() -> Unit)? = null)
 
 /** Estado de toda la app. La interfaz solo lee de aquí y llama a estas funciones. */
@@ -44,16 +44,17 @@ class Gramo(c: Context, val ia: Cerebro, private val alcance: CoroutineScope, pr
     var ayudaVoz by mutableStateOf<String?>(null)
     private var trabajo: Job? = null
     private var antesDeDictar = ""
-    private val platos = HashMap<String, Alimento>()
+    /** Nombres que la IA ya resolvió, para no volver a preguntarle. */
+    private val resueltos = HashMap<String, Pair<Alimento, String>>()
     val conIa get() = ia.estado == EstadoIa.LISTA
 
     init { tabla.propios = perfil.foods }
 
-    private fun comidaAhora() = LocalTime.now().hour.let { if (it < 12) 0 else if (it < 17) 1 else if (it < 20) 2 else 3 }
+    fun comidaAhora() = LocalTime.now().hour.let { if (it < 12) 0 else if (it < 17) 1 else if (it < 20) 2 else 3 }
     /** Vibración y sonido de las piezas, si están activados. */
     fun tacto(gesto: String, f: Float = 1f) { if (perfil.fisico) sentir(gesto, f) }
 
-    fun ir(p: Pantalla) { pantalla = p; if (p == Pantalla.ANOTAR) { ia.preparar(); if (texto.isNotBlank() && items.isEmpty()) releer(0) } }
+    fun ir(p: Pantalla) { pantalla = p; if (p == Pantalla.COACH) ia.preparar(true); if (p == Pantalla.ANOTAR) { ia.preparar(); if (texto.isNotBlank() && items.isEmpty()) releer(0) } }
     fun anotar(c: Int? = null) { comida = c ?: comidaAhora(); ir(Pantalla.ANOTAR) }
     /** Devuelve falso cuando ya no hay adónde volver y la app debe cerrarse. */
     fun atras(): Boolean { if (pantalla == Pantalla.HOY || !perfil.listo) return false; pantalla = if (pantalla == Pantalla.DATOS) Pantalla.AJUSTES else Pantalla.HOY; return true }
@@ -69,18 +70,38 @@ class Gramo(c: Context, val ia: Cerebro, private val alcance: CoroutineScope, pr
         leyendo = true
         trabajo = alcance.launch {
             delay(espera)
-            val t = texto; val r = ia.leer(t, comida)
-            val leidos = r?.let { interpretar(it, comida) }.orEmpty()
-            leyendo = false
-            if (leidos.isEmpty()) { poner(tabla.leerSimple(t, comida)); if (r == null) aviso = Aviso("La IA no ha podido responder. He leído la lista de forma sencilla.") }
-            else { poner(leidos.map { l -> platos[clave(l.nombre)]?.let { Item(l.nombre, it, l.g, l.meal) } ?: tabla.aItem(l) })
-                for (x in items.filter { it.food == null }) { calculando = x.id
-                    val f = ia.dividir(x.dicho)?.let { withContext(Dispatchers.Default) { tabla.desdeIngredientes(x.dicho, it) } }
-                    if (f != null) { platos[clave(x.dicho)] = f; cambiar(x.id) { it.copy(food = f) } } }
-                calculando = null }
+            val t = texto
+            if (entender(t, comida, { leyendo = false; poner(it) }, { calculando = it }, ::cambiar) == null) { leyendo = false; poner(tabla.leerSimple(t, comida)); aviso = Aviso("La IA no ha podido responder. He leído la lista de forma sencilla.") }
             ia.preparar()
         }
     }
+
+    /**
+     * Frase → alimentos con valores. La IA separa cantidad, medida y alimento; la app busca el nombre en la tabla y hace la cuenta.
+     * Si el nombre no está tal cual, la IA elige entre los parecidos; si no es ninguno, se calcula por ingredientes.
+     */
+    private suspend fun entender(t: String, comida: Int, leido: (List<Item>) -> Unit = {}, calcula: (String?) -> Unit = {}, cambia: (String, (Item) -> Item) -> Unit = { _, _ -> }): List<Item>? {
+        val claro = sinCeros(t); val ls = sinRepetir(alinear(claro, interpretar(ia.leer(claro, comida) ?: return null, comida))).map { if (diceMomento(t)) it else it.copy(meal = comida) }
+        if (ls.isEmpty()) return null
+        fun nombre(l: Leido) = if (tabla.olvidado(l)) contar(l.dicho).resto else l.nombre
+        val out = ls.map { l -> val n = nombre(l); val h = tabla.buscar(n)?.takeIf { it.exacto }; val r = resueltos[clave(n)]; val y = l.copy(nombre = n, medida = l.medida)
+            l to if (h == null && r != null) tabla.aItem(y, r.first, r.second) else tabla.aItem(y, h?.f, "") }.toMutableList()
+        leido(out.map { it.second })
+        for ((i, x) in out.withIndex()) { val (l, it0) = x; if (it0.food != null) continue
+            calcula(it0.id); val (f, av) = resolver(nombre(l), l.nombre) ?: continue
+            val n = tabla.aItem(l.copy(nombre = it0.dicho), f, av).copy(id = it0.id); out[i] = l to n; cambia(it0.id) { y -> if (y.food != null) y else n.copy(meal = y.meal) } }
+        calcula(null)
+        return out.map { it.second }
+    }
+    /** [nombre] va con las palabras de la persona; [corto] es el resumen de la IA. */
+    private suspend fun resolver(nombre: String, corto: String): Pair<Alimento, String>? { val k = clave(nombre); resueltos[k]?.let { return it }
+        val h = tabla.buscar(corto)?.takeIf { it.exacto }?.f
+        val op = withContext(Dispatchers.Default) { (tabla.candidatos(nombre) + listOfNotNull(h) + if (corto != nombre) tabla.candidatos(corto).take(3) else emptyList()).distinct() }
+        val n = if (op.isEmpty()) 0 else ia.elegir(nombre, op.map { it.n }) ?: 0
+        // si se queda con un ingrediente, vale el más parecido que sí sea lo mismo: otro zumo para un zumo
+        (op.getOrNull(n - 1)?.let { e -> (listOf(e) + op).firstOrNull { tabla.valida(nombre, it) } } ?: h?.takeIf { tabla.valida(nombre, it) })?.let { f -> return (f to f.n).also { resueltos[k] = it } }
+        val f = ia.dividir(nombre)?.let { r -> withContext(Dispatchers.Default) { tabla.desdeIngredientes(nombre, r) } } ?: return null
+        return (f to "").also { resueltos[k] = it } }
     /** Conserva lo que ya se había corregido a mano cuando se vuelve a leer el texto. */
     private fun poner(n: List<Item>) { val m = items.filter { it.manual }.associateBy { clave(it.dicho) }; items = n.map { x -> m[clave(x.dicho)]?.copy(meal = x.meal) ?: x } }
     fun cambiar(id: String, f: (Item) -> Item) { items = items.map { if (it.id == id) f(it) else it } }
@@ -88,8 +109,8 @@ class Gramo(c: Context, val ia: Cerebro, private val alcance: CoroutineScope, pr
     fun vaciar() { trabajo?.cancel(); texto = ""; items = emptyList(); leyendo = false; calculando = null; almacen.cambiarBorrador("") }
     fun añadir(f: Alimento) { items = items + Item(f.n, f, f.u, comida, manual = true) }
 
-    fun empiezaVoz() { antesDeDictar = texto.trimEnd().let { if (it.isEmpty()) "" else "$it, " }; ayudaVoz = null }
-    fun oido(t: String, fin: Boolean) { texto = antesDeDictar + t; almacen.cambiarBorrador(texto); if (fin) releer(150) }
+    fun empiezaVoz() { antesDeDictar = (if (pantalla == Pantalla.COACH) coach.pregunta else texto).trimEnd().let { if (it.isEmpty()) "" else "$it, " }; ayudaVoz = null }
+    fun oido(t: String, fin: Boolean) { if (pantalla == Pantalla.COACH) { coach.pregunta = antesDeDictar + t; return }; texto = antesDeDictar + t; almacen.cambiarBorrador(texto); if (fin) releer(150) }
 
     val listos get() = items.filter { it.food != null && it.g > 0 }
     val puedeGuardar get() = !leyendo && listos.isNotEmpty()
@@ -102,6 +123,9 @@ class Gramo(c: Context, val ia: Cerebro, private val alcance: CoroutineScope, pr
         if (faltan.isEmpty()) ir(Pantalla.HOY)
         aviso = Aviso("Guardado: ${n0(ok.sumOf { it.food!!.en(it.g).k })} kcal") { almacen.cambiarDia(f) { it.copy(items = antes) }; texto = t; items = i; almacen.cambiarBorrador(t) }
     }
+
+    val coach = Coach(c, this, ia, alcance)
+    suspend fun entender(t: String, comida: Int) = entender(t, comida, {})
 
     /* ---------- diario ---------- */
     fun conDeshacer(msg: String, f: (Dia) -> Dia) { val d = fecha; val antes = dia; almacen.cambiarDia(d, f); aviso = Aviso(msg) { almacen.cambiarDia(d) { antes } } }
@@ -118,18 +142,20 @@ class Gramo(c: Context, val ia: Cerebro, private val alcance: CoroutineScope, pr
     /* ---------- menú ---------- */
     var menu by mutableStateOf<List<List<Item>?>>(emptyList()); private set
     fun nuevoMenu(solo: Int? = null) { menu = COMIDAS.indices.map { m -> if (solo != null && solo != m) menu.getOrNull(m) else elegir(m, menu.getOrNull(m)) } }
-    private fun elegir(m: Int, no: List<Item>?): List<Item>? {
+    private fun elegir(m: Int, no: List<Item>?) = proponer(m, meta.k * listOf(.25, .35, .15, .25)[m], no)
+    /** Un plato de la casa ajustado a [kcal], sin lo que la persona evita. */
+    fun proponer(m: Int, kcal: Double, no: List<Item>? = null): List<Item>? {
         val fuera = perfil.avoid.split(',').map(::clave).filter { it.isNotEmpty() }
         val op = PLANTILLAS[m].map { tabla.leerSimple(it, m).filter { x -> x.food != null } }.filter { a -> a.none { x -> val k = clave((x.food!!.a + x.food.n).joinToString(" ")); fuera.any { it in k } } }
         val a = (op.filter { x -> x.map { it.dicho } != no?.map { it.dicho } }.ifEmpty { op }).randomOrNull() ?: return null
-        val r = (meta.k * listOf(.25, .35, .15, .25)[m] / a.sumOf { it.food!!.en(it.g).k }).coerceIn(.5, 1.8)
+        val r = (kcal / a.sumOf { it.food!!.en(it.g).k }).coerceIn(.5, 1.8)
         return a.map { it.copy(g = maxOf(5.0, (it.g * r / 5).roundToInt() * 5.0)) }
     }
 
     /* ---------- productos de marca ---------- */
     suspend fun productos(q: String): List<Alimento>? = withContext(Dispatchers.IO) { try {
         val c = URL("https://world.openfoodfacts.org/cgi/search.pl?action=process&json=1&page_size=15&fields=product_name,brands,nutriments&search_terms=" + URLEncoder.encode(q, "UTF-8")).openConnection() as HttpURLConnection
-        c.connectTimeout = 10_000; c.readTimeout = 15_000; c.setRequestProperty("User-Agent", "Gramo/1.1 (Android)")
+        c.connectTimeout = 10_000; c.readTimeout = 15_000; c.setRequestProperty("User-Agent", "Gramo/1.2 (Android)")
         val a = JSONObject(c.inputStream.bufferedReader().readText()).getJSONArray("products")
         (0 until a.length()).mapNotNull { i -> val p = a.getJSONObject(i); val n = p.optJSONObject("nutriments") ?: return@mapNotNull null
             val k = n.optDouble("energy-kcal_100g"); val nombre = listOf(p.optString("product_name"), p.optString("brands")).filter { it.isNotBlank() && it != "null" }.joinToString(" · ")

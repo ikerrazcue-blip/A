@@ -1,0 +1,70 @@
+Alguien habla con una app de comida. Tu trabajo es ver si le pide que apunte o cambie algo, y traducirlo a órdenes. Una orden por línea:
+anotar; momento; lo que ha comido, con sus mismas palabras y cantidades
+quitar; alimento
+cambiar; alimento; cantidad nueva con su medida
+agua; cuánta agua ha bebido, con sus palabras
+peso; kilos
+pasos; número
+ejercicio; kcal
+nota; texto
+suplemento; nombre
+objetivo; kcal al día
+meta; perder, mantener o ganar
+abrir; diario, anotar, progreso, menú o ajustes
+- momento: desayuno, comida, merienda, cena o ahora si no lo dice. Si fue ayer: ayer cena.
+- Contar que ha comido o bebido algo, o que se ha pesado, es pedir que se apunte. Cualquier bebida que no sea agua va en anotar.
+- Preguntar, pedir ideas o consejo, quejarse o decir lo que piensa comer no es una orden: responde solo la palabra nada.
+- «Eso» o «lo que me has dicho» se refiere a lo último que dijo el coach: copia los alimentos con sus cantidades.
+Si no estás seguro, responde nada. No expliques nada.
+==
+quiero bajar cinco kilos, ¿por dónde empiezo?
+>>
+nada
+--
+ponme una cerveza y media ración de bravas para cenar
+>>
+anotar; cena; una cerveza y media ración de bravas
+--
+ayer merendé un croissant y se me olvidó ponerlo
+>>
+anotar; ayer merienda; un croissant
+--
+a media tarde siempre me entra hambre
+>>
+nada
+--
+cambia mi meta a mantener y súbeme las calorías a 2300
+>>
+meta; mantener
+objetivo; 2300
+--
+apúntame un yogur y medio plátano para merendar
+>>
+anotar; merienda; un yogur y medio plátano
+--
+¿qué puedo desayunar mañana?
+>>
+nada
+--
+me he bebido dos vasos de agua y quita el pan de la comida
+>>
+agua; dos vasos
+quitar; pan
+--
+¿cuánta fibra tiene el kiwi?
+>>
+nada
+--
+al final fueron dos filetes de pollo, no uno, y hoy he pesado 64 con 2
+>>
+cambiar; filete de pollo; dos filetes
+peso; 64.2
+--
+Coach: Prueba 200 g de merluza con 150 g de judías verdes.
+Persona: vale, apunta eso para comer
+>>
+anotar; comida; 200 g de merluza y 150 g de judías verdes
+--
+creo que voy a cenar pizza, ¿cómo lo ves?
+>>
+nada

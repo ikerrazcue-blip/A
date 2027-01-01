@@ -128,9 +128,9 @@ Melocotón|melocoton;durazno;nectarina|Peaches, yellow, raw|150||
 Ciruela|ciruela|Plums, raw|66||
 Albaricoque|albaricoque|Apricots, raw|35||
 Cerezas|cereza|Cherries, sweet, raw|8|puñado:80,bol:140|
-Sandía|sandia|Watermelon, raw|250|rodaja:250,trozo:200|
-Melón|melon|Melons, honeydew, raw|200|rodaja:180,trozo:150|
-Piña|piña|Pineapple, raw|150|rodaja:85|
+Sandía|sandia|Watermelon, raw|250|rodaja:250,trozo:200,entera:4000|
+Melón|melon|Melons, honeydew, raw|200|rodaja:180,trozo:150,entera:1800|
+Piña|piña|Pineapple, raw|150|rodaja:85,entera:1000|
 Mango|mango|Mangos, raw|200||
 Kiwi|kiwi|Kiwifruit, green, raw|70||
 Fresas|fresa;frutilla|Strawberries, raw|14|puñado:80,bol:150,taza:150|
@@ -150,7 +150,7 @@ Coco|coco|Nuts, coconut meat, raw|40||
 Plátano macho crudo|platano macho|Plantains, yellow, raw|180||
 Tomate|tomate|Tomatoes, red, ripe, raw|120|rodaja:20|
 Tomates cherry|tomate cherry;cherry|Tomatoes, red, ripe, raw|15|puñado:80|
-Lechuga|lechuga;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8|
+Lechuga|lechuga;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8,entera:300|
 Cebolla|cebolla|Onions, raw|110||
 Pimentón|pimenton;pimenton dulce;pimenton picante|Spices, paprika|2||
 Pan rallado|pan rallado|Bread, crumbs, dry, grated, plain|20||pan
@@ -160,7 +160,7 @@ Pepino|pepino|Cucumber, with peel, raw|200||
 Pimiento rojo|pimiento;pimiento rojo|Peppers, sweet, red, raw|120||
 Pimiento verde|pimiento verde|Peppers, sweet, green, raw|100||
 Brócoli|brocoli;brecol|Broccoli, raw|150|plato:250|
-Coliflor|coliflor|Cauliflower, raw|150|plato:250|
+Coliflor|coliflor|Cauliflower, raw|150|plato:250,entera:600|
 Espinacas|espinaca|Spinach, raw|60|puñado:30,plato:180|
 Calabacín|calabacin|Squash, summer, zucchini, raw|200||
 Berenjena|berenjena|Eggplant, raw|250||
@@ -168,8 +168,8 @@ Champiñones|champiñon;seta|Mushrooms, white, raw|18|puñado:70,plato:150|
 Espárragos|esparrago|Asparagus, raw|16||
 Alcachofa cocida|alcachofa|Artichokes, (globe or french), cooked, boiled, drained|80||
 Judías verdes cocidas|judia verde|Beans, snap, green, cooked, boiled|150|plato:220|
-Repollo|repollo;col|Cabbage, raw|100|plato:200|
-Calabaza|calabaza|Pumpkin, raw|200||
+Repollo|repollo;col|Cabbage, raw|100|plato:200,entera:900|
+Calabaza|calabaza|Pumpkin, raw|200|entera:1500|
 Remolacha cocida|remolacha|Beets, cooked, boiled, drained|80||
 Puerro|puerro|Leeks, (bulb and lower leaf-portion), raw|90||
 Rúcula|rucula|Arugula, raw|30|puñado:15|
@@ -198,7 +198,7 @@ Cruasán|croissant;cruasan|Croissants, butter|57||
 Dónut glaseado|donut;donut glaseado|Doughnuts, yeast-leavened, glazed|60||
 Magdalena de arándanos|magdalena;muffin|Muffins, blueberry|60||
 Bizcocho|bizcocho|Cake, sponge|50|trozo:50|
-Tarta de queso|tarta de queso|Cake, cheesecake|100|trozo:100|
+Tarta de queso|tarta de queso|Cake, cheesecake|100|trozo:100,entera:900|
 Gofre|gofre|Waffles, plain|75||
 Tortitas americanas|tortita americana;pancake;panqueque|Pancakes, plain|40||
 Helado de vainilla|helado|Ice creams, vanilla|66|bola:66|
@@ -214,10 +214,14 @@ Empanadilla de carne|empanadilla;empanada|Restaurant, Latino, empanadas, beef, p
 Proteína whey en polvo|proteina;whey;proteina en polvo;proteina whey|Beverages, Protein powder whey based|30|cacito:30,scoop:30,cucharada:10|
 Café solo|cafe;cafe solo;espresso;cafe americano|Beverages, coffee, brewed, espresso, restaurant-prepared|30|taza:150,vaso:150|
 Té|te;te verde;infusion;manzanilla|Beverages, tea, black, brewed, prepared with tap water|240||
+Zumo de piña|zumo de piña;jugo de piña|Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid|200||
+Zumo de manzana y uva|zumo de manzana;zumo de uva;mosto|Juice, apple and grape blend, with added ascorbic acid|200||
+Zumo de melocotón|zumo de melocoton;nectar de melocoton|Peach nectar, canned, with added ascorbic acid|200||
+Té frío con limón|te frio;nestea;te helado|Beverages, tea, black, ready-to-drink, lemon|330|lata:330,vaso:250|
 Zumo de naranja|zumo de naranja;zumo;jugo de naranja|Orange juice, raw|200||
-Refresco de cola|coca cola;cocacola;cola;refresco|Beverages, carbonated, cola|330|lata:330|
-Cola cero|coca cola zero;coca cola cero;cola zero;cola light;coca cola light;cocacola zero|Beverages, carbonated, low calorie, cola or pepper-type, with aspartame|330|lata:330|
-Bebida energética|red bull;bebida energetica;monster|Beverages, Energy drink, RED BULL|250|lata:250|
+Refresco de cola|coca cola;pepsi;cocacola;cola;refresco|Beverages, carbonated, cola|330|lata:330|
+Cola cero|coca cola zero;cocacola cero;cocacola light;cola cero;refresco zero;refresco light;pepsi max;pepsi zero;pepsi light;coca cola cero;cola zero;cola light;coca cola light;cocacola zero|Beverages, carbonated, low calorie, cola or pepper-type, with aspartame|330|lata:330|
+Bebida energética|red bull;bebida energetica;monster;burn|Beverages, Energy drink, RED BULL|250|lata:250|
 Vino tinto|vino;vino tinto|Alcoholic beverage, wine, table, red|150|copa:150|
 Vino blanco|vino blanco|Alcoholic beverage, wine, table, white|150|copa:150|
 Cerveza|cerveza;caña|Alcoholic beverage, beer, all|330|lata:330,caña:200,tercio:330,botellin:200|

@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
         setContent { Raiz(g, Puertas(::dictar, { voz.parar() }, { archivo.launch(arrayOf("*/*")) })) }
     }
     private fun dictar() { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) voz.empezar() else micro.launch(Manifest.permission.RECORD_AUDIO) }
-    override fun onStart() { super.onStart(); if (g.pantalla == Pantalla.ANOTAR) g.ia.preparar() }
+    override fun onStart() { super.onStart(); if (g.pantalla == Pantalla.ANOTAR || g.pantalla == Pantalla.COACH) g.ia.preparar(g.pantalla == Pantalla.COACH) }
     override fun onPause() { voz.parar(); super.onPause() }
     override fun onStop() { if (!isChangingConfigurations) g.ia.soltar(); super.onStop() }
     override fun onDestroy() { voz.cerrar(); super.onDestroy() }

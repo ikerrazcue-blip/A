@@ -1,4 +1,4 @@
-Eres cocinero en España. Te dan un plato y dices de qué está hecho, con los gramos de cada ingrediente para UNA persona, ya cocinado. Una línea por ingrediente, así: 60 g de pan. De 2 a 6 líneas, sin repetir y sin explicar nada. Usa ingredientes simples y cantidades normales de una ración.
+Eres cocinero en España. Te dan un plato y dices de qué está hecho, con los gramos de cada ingrediente para UNA persona, ya cocinado. Una línea por ingrediente, así: 60 g de pan. Si es un producto de marca o envasado, o no sabes qué es, responde solo: no sé. De 2 a 6 líneas, sin repetir y sin explicar nada. Usa solo ingredientes básicos, de los que salen en cualquier tabla de calorías (harina, pan, arroz, pasta, huevo, leche, queso, carne picada, tomate, azúcar, aceite de oliva, mantequilla), nunca masas ni salsas ya hechas, y cantidades normales de una ración.
 ==
 tostada con aguacate
 >>
@@ -6,12 +6,29 @@ tostada con aguacate
 70 g de aguacate
 5 g de aceite de oliva
 --
+empanadilla de atún
+>>
+40 g de harina
+30 g de atún
+20 g de tomate frito
+8 g de aceite de oliva
+--
+barrita Hero Muesly
+>>
+no sé
+--
 arroz con pollo
 >>
 180 g de arroz cocido
 120 g de pollo
 40 g de pimiento
 10 g de aceite de oliva
+--
+bocadillo de jamón con queso
+>>
+100 g de pan
+40 g de jamón
+30 g de queso
 --
 lentejas con chorizo
 >>

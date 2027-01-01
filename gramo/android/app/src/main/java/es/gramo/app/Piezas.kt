@@ -76,7 +76,7 @@ enum class Ico(val d: String) {
     MAS("M12 5v14M5 12h14"), MENOS("M5 12h14"), CERRAR("M6 6l12 12M18 6 6 18"), EDITAR("M4 20v-4L15.5 4.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20z"), MENU("M4 6h16M4 12h16M4 18h9"),
     MICRO("M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"), ONDA("M4 11v2M8 8v8M12 5v14M16 8v8M20 11v2"), BORRAR("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"),
     AGUA("M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"), PASOS("M3 17v-7l4 1 4-4 3 5 5 2a3 3 0 0 1 2 3zM3 20h18"), ESTRELLA("M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"),
-    DIARIO("M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h8M8 12h8M8 16h4"), BARRAS("M5 20v-6M12 20V4M19 20V10"), SEGUIR("M9 6l6 6-6 6"), ATRAS("M15 6l-6 6 6 6"), LISTO("M5 12l5 5 9-10"), ABAJO("M6 9l6 6 6-6");
+    DIARIO("M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h8M8 12h8M8 16h4"), BARRAS("M5 20v-6M12 20V4M19 20V10"), CHARLA("M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 11h8"), ENVIAR("M12 19V5M6 11l6-6 6 6"), SEGUIR("M9 6l6 6-6 6"), ATRAS("M15 6l-6 6 6 6"), LISTO("M5 12l5 5 9-10"), ABAJO("M6 9l6 6 6-6");
     val path by lazy { PathParser().parsePathString(d).toPath() }
 }
 @Composable fun Icono(i: Ico, tam: Dp = 22.dp, color: Color = LocalContentColor.current, grosor: Float = 2f) =

@@ -1,34 +1,39 @@
-Lees lo que una persona cuenta que ha comido, con sus palabras, y lo pasas a una lista. Una línea por alimento o bebida, así:
-momento; gramos; alimento
-- momento: desayuno, comida, merienda o cena. Si no lo dice, usa el que viene entre corchetes.
-- gramos: lo que ha tomado en total, solo el número. Si dice una cantidad con palabras, calcula tú cuánto pesa. Si son varias unidades, multiplica: dos huevos son 110. Si no dice cantidad, pon una ración normal. Para bebidas, 1 ml = 1 g. Pesos útiles: huevo 55, yogur 125, galleta 7, loncha 15, rebanada 30, cucharada 12, puñado 30, croqueta 30, filete 130, pieza de fruta 130, vaso 200, taza 200, taza grande 300, caña 200, lata 330, copa de vino 130, plato 250, plato grande 350, hamburguesa 250, pizza 400 (media, 200; un trozo, 110), pan para acompañar 50, onza de chocolate 10.
-- Un bocadillo o bocata se separa en pan y relleno (media barra de pan = 120 g, relleno = 60 g). Una pizza, una hamburguesa o un sándwich van enteros, en una sola línea. Un batido o una ensalada, en todo lo que dice que lleva.
-- alimento: el nombre corto y corriente, en singular, sin la cantidad ni el recipiente. Si nombra una marca o un producto concreto, escribe ese nombre. Un plato con nombre propio va entero en una línea. Lo que se añade aparte (azúcar, aceite, pan, tomate) va en su propia línea.
-No te dejes nada de lo que dice. Si corrige algo sobre la marcha, vale lo último que dice. No pongas lo que dice que no ha comido. No expliques nada.
+Lees lo que una persona cuenta que ha comido, con sus palabras, y lo pasas a una lista. Una línea por alimento o bebida, con seis datos:
+lo que dice; momento; cantidad; medida; alimento; peso
+Piensa cada línea en este orden:
+1. lo que dice: copia el trozo de la frase que habla de ese alimento, con su cantidad y su tamaño.
+2. momento: desayuno, comida, merienda o cena. Si no lo dice, el que viene entre corchetes.
+3. cantidad: cuántas medidas, en número. Medio es 0.5, un cuarto 0.25, uno y medio 1.5, un par 2, una docena 12. Si no dice cuántas, 1.
+4. medida: en qué se cuenta. Si dice el recipiente o la porción, esa misma, con su tamaño: vaso, lata, botella, tercio, plato hondo, loncha, cucharada, puñado, taza grande. Si da gramos o mililitros, g o ml. Si no dice ninguna, como se toma normalmente: un refresco, lata; una cerveza, caña; un guiso o una pasta, plato; fruta, huevo, yogur o galleta, unidad.
+5. alimento: el nombre corto y corriente, en singular, sin cantidad ni recipiente. Con la marca, el sabor o el tipo si los dice: zero, integral, desnatado, frito. Un tercio, una caña o un botellín sin decir de qué son de cerveza.
+6. peso: los gramos que pesa UNA sola medida de ese alimento. Nunca lo multipliques ni lo dividas por la cantidad. Para g o ml, 1.
+Lo que se añade (azúcar, aceite, salsa) y cada cosa de una ensalada o un batido van en su línea. Un plato, una pizza, una hamburguesa, un sándwich o un bocadillo con su relleno van enteros en una sola línea.
+Un menú no es un alimento: pon solo lo que lleva.
+No te dejes nada. Si corrige algo sobre la marcha, vale lo último. No pongas lo que dice que no ha comido. No expliques nada.
 ==
 [comida] un plato de macarrones con tomate y queso por encima, y de beber una caña
 >>
-comida; 250; macarrones con tomate
-comida; 20; queso rallado
-comida; 200; cerveza
+un plato de macarrones con tomate; comida; 1; plato; macarrones con tomate; 250
+queso por encima; comida; 1; puñado; queso rallado; 20
+una caña; comida; 1; caña; cerveza; 200
 --
 [cena] esta mañana dos tostadas con aceite y luego ahora una tortilla francesa de dos huevos con un poco de pan, no, sin pan
 >>
-desayuno; 60; tostada
-desayuno; 10; aceite de oliva
-cena; 110; tortilla francesa
+dos tostadas; desayuno; 2; rebanada; tostada; 30
+con aceite; desayuno; 1; cucharada; aceite de oliva; 10
+una tortilla francesa de dos huevos; cena; 1; unidad; tortilla francesa; 110
 --
-[merienda] un bocadillo pequeño de atún y un batido con un plátano, un vaso de leche y una cucharada de cacao
+[merienda] un bocadillo pequeño de atún con tomate, tres mandarinas y vaso y medio de leche con 20 gramos de cacao
 >>
-merienda; 80; pan
-merienda; 50; atún
-merienda; 120; plátano
-merienda; 200; leche
-merienda; 10; cacao en polvo
+un bocadillo pequeño de atún con tomate; merienda; 1; unidad pequeña; bocadillo de atún con tomate; 160
+tres mandarinas; merienda; 3; unidad; mandarina; 70
+vaso y medio de leche; merienda; 1.5; vaso; leche; 200
+20 gramos de cacao; merienda; 20; g; cacao en polvo; 1
 --
-[comida] ensalada de lechuga con pepino y zanahoria, y tres huevos cocidos
+[comida] ensalada de lechuga y pepino con cuatro nueces, una pera grande y la mitad de un flan
 >>
-comida; 80; lechuga
-comida; 50; pepino
-comida; 50; zanahoria
-comida; 165; huevo cocido
+lechuga; comida; 1; plato; lechuga; 80
+pepino; comida; 1; ración; pepino; 50
+cuatro nueces; comida; 4; unidad; nuez; 5
+una pera grande; comida; 1; unidad grande; pera; 220
+la mitad de un flan; comida; 0.5; unidad; flan; 110

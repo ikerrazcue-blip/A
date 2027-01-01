@@ -52,28 +52,29 @@ class Puertas(val voz: () -> Unit, val pararVoz: () -> Unit, val elegirModelo: (
         AnimatedContent(g.pantalla, transitionSpec = {
             val subir = targetState == Pantalla.ANOTAR; val bajar = initialState == Pantalla.ANOTAR; val s = spring<androidx.compose.ui.unit.IntOffset>(.9f, 420f)
             when { subir -> slideInVertically(s) { it } togetherWith fadeOut(tween(200)); bajar -> (fadeIn(tween(200)) togetherWith slideOutVertically(s) { it }).apply { targetContentZIndex = -1f }
-                targetState.ordinal <= 1 && initialState.ordinal <= 1 -> { val d = if (targetState.ordinal > initialState.ordinal) 1 else -1; (slideInHorizontally(s) { it / 5 * d } + fadeIn(tween(180))) togetherWith (slideOutHorizontally(s) { -it / 5 * d } + fadeOut(tween(120))) }
-                targetState.ordinal > 1 -> (slideInHorizontally(s) { it / 3 } + fadeIn()) togetherWith fadeOut(tween(120)); else -> fadeIn() togetherWith (slideOutHorizontally(s) { it / 3 } + fadeOut(tween(160))) }
-        }, label = "pantalla") { when (it) { Pantalla.HOY -> Hoy(g); Pantalla.PROGRESO -> Progreso(g); Pantalla.ANOTAR -> Anotar(g, p); Pantalla.MENU -> Menu(g); Pantalla.AJUSTES -> Ajustes(g, p); Pantalla.DATOS -> Inicio(g, p) } }
-        AnimatedVisibility(g.pantalla.ordinal <= 1, Modifier.align(Alignment.BottomCenter), slideInVertically { it } + fadeIn(), slideOutVertically { it } + fadeOut()) { Navegacion(g) }
+                targetState.ordinal <= 2 && initialState.ordinal <= 2 -> { val d = if (targetState.ordinal > initialState.ordinal) 1 else -1; (slideInHorizontally(s) { it / 5 * d } + fadeIn(tween(180))) togetherWith (slideOutHorizontally(s) { -it / 5 * d } + fadeOut(tween(120))) }
+                targetState.ordinal > 2 -> (slideInHorizontally(s) { it / 3 } + fadeIn()) togetherWith fadeOut(tween(120)); else -> fadeIn() togetherWith (slideOutHorizontally(s) { it / 3 } + fadeOut(tween(160))) }
+        }, label = "pantalla") { when (it) { Pantalla.HOY -> Hoy(g); Pantalla.PROGRESO -> Progreso(g); Pantalla.COACH -> ChatCoach(g, p); Pantalla.ANOTAR -> Anotar(g, p); Pantalla.MENU -> Menu(g); Pantalla.AJUSTES -> Ajustes(g, p); Pantalla.DATOS -> Inicio(g, p) } }
+        val teclado = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+        AnimatedVisibility(g.pantalla.ordinal <= 2 && !(teclado && g.pantalla == Pantalla.COACH), Modifier.align(Alignment.BottomCenter), slideInVertically { it } + fadeIn(), slideOutVertically { it } + fadeOut()) { Navegacion(g) }
         AvisoAbajo(g, Modifier.align(Alignment.BottomCenter))
     }
 }
 
 @Composable private fun Navegacion(g: Gramo) = Box(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 16.dp).fillMaxWidth().height(80.dp).clip(CircleShape).background(Co.sup).border(1.dp, Co.linea, CircleShape).padding(8.dp)) {
-    Row(Modifier.fillMaxSize(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        @Composable fun sitio(pa: Pantalla, i: Ico, t: String) { val on = g.pantalla == pa; val f by animateColorAsState(if (on) Co.elev else Color.Transparent, tween(220), label = ""); val e by animateFloatAsState(if (on) 1f else .92f, spring(.45f, 500f), label = "")
+    Row(Modifier.fillMaxSize(), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
+        @Composable fun sitio(pa: Pantalla, i: Ico, t: String) { val on = g.pantalla == pa; val f by animateColorAsState(if (on) Co.elev else Color.Transparent, tween(220), label = ""); val e by animateFloatAsState(if (on) 1f else .94f, spring(.45f, 500f), label = "")
             Surface({ if (!on) { g.tacto("muesca", .6f); g.ir(pa) } }, Modifier.weight(1f).fillMaxHeight().semantics { role = Role.Tab; selected = on }, shape = CircleShape, color = f, contentColor = if (on) Co.texto else Co.t2) {
-                Row(Modifier.fillMaxSize().graphicsLayerEscala(e), Arrangement.Center, Alignment.CenterVertically) { Icono(i); Spacer(Modifier.width(8.dp)); Text(t, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) } } }
-        sitio(Pantalla.HOY, Ico.DIARIO, "Diario")
+                Column(Modifier.fillMaxSize().graphicsLayerEscala(e), Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Icono(i); Text(t, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 1) } } }
+        sitio(Pantalla.HOY, Ico.DIARIO, "Diario"); sitio(Pantalla.PROGRESO, Ico.BARRAS, "Progreso"); sitio(Pantalla.COACH, Ico.CHARLA, "Coach")
+        Spacer(Modifier.width(4.dp))
         FilledIconButton({ g.tacto("clic"); g.anotar() }, Modifier.size(64.dp).semantics { contentDescription = "Anotar comida" }, colors = IconButtonDefaults.filledIconButtonColors(Co.ama, Co.sobre)) { Icono(Ico.MAS, 28.dp, grosor = 2.5f) }
-        sitio(Pantalla.PROGRESO, Ico.BARRAS, "Progreso")
     } }
 private fun Modifier.graphicsLayerEscala(e: Float) = graphicsLayer { scaleX = e; scaleY = e }
 
 @Composable private fun AvisoAbajo(g: Gramo, m: Modifier) { var visto by remember { mutableStateOf<Aviso?>(null) }; val a = g.aviso; if (a != null) visto = a
     LaunchedEffect(a) { if (a != null) { delay(6000); g.aviso = null } }
-    val sobre = if (g.pantalla == Pantalla.ANOTAR) 190.dp else if (g.pantalla.ordinal <= 1) 108.dp else 20.dp
+    val sobre = if (g.pantalla == Pantalla.ANOTAR) 190.dp else if (g.pantalla == Pantalla.COACH) 190.dp else if (g.pantalla.ordinal <= 2) 108.dp else 20.dp
     AnimatedVisibility(a != null, m.navigationBarsPadding().imePadding().padding(horizontal = 20.dp).padding(bottom = sobre), slideInVertically { it / 2 } + fadeIn(), slideOutVertically { it / 2 } + fadeOut()) { val v = visto ?: return@AnimatedVisibility
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(Co.texto).heightIn(min = 60.dp).padding(start = 22.dp, end = 8.dp, top = 8.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Text(v.texto, Modifier.weight(1f), color = Co.fondo); v.deshacer?.let { u -> Button({ u(); g.aviso = null }, colors = ButtonDefaults.buttonColors(Co.fondo, Co.texto)) { Text("Deshacer") } } } } }
@@ -179,12 +180,12 @@ private fun NumUna(x: Double) = java.text.NumberFormat.getNumberInstance(ES).app
 
 @Composable private fun Renglon(g: Gramo, x: Item, editar: () -> Unit, buscar: () -> Unit) { val f = x.food; val donde = if (x.meal != g.comida) COMIDAS[x.meal] + " · " else ""
     Column(Modifier.clickable { if (f != null) editar() else buscar() }.padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(8.dp)) {
-        Fila { Column(Modifier.weight(1f)) { Text(x.dicho.replaceFirstChar { it.uppercase() }, style = Fuerte); Text(if (f != null) "$donde${n1(x.g)} g · ${x.aviso.ifEmpty { origen(f.s) }}" else if (g.calculando == x.id) "$donde${n1(x.g)} g · Calculando por ingredientes…" else "$donde${n1(x.g)} g · No tengo sus valores", style = Nota) }; Spacer(Modifier.width(12.dp)); Text(if (f != null) n0(f.en(x.g).k) else "–", style = cifra(22)) }
+        Fila { Column(Modifier.weight(1f)) { Text(x.dicho.replaceFirstChar { it.uppercase() }, style = Fuerte); Text(if (f != null) donde + (if (x.cuenta.isEmpty()) "" else x.cuenta + " · ") + "${n1(x.g)} g · ${x.aviso.ifEmpty { origen(f.s) }}" else if (g.calculando == x.id) "$donde${n1(x.g)} g · Calculando por ingredientes…" else "$donde${n1(x.g)} g · No tengo sus valores", style = Nota) }; Spacer(Modifier.width(12.dp)); Text(if (f != null) n0(f.en(x.g).k) else "–", style = cifra(22)) }
         if (f == null && g.calculando == null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Boton("Buscar o crear", clic = buscar); Boton("Quitar", color = Co.error) { g.quitar(x.id) } } } }
 
 @OptIn(ExperimentalLayoutApi::class) @Composable private fun EditarItem(g: Gramo, x: Item, cerrar: () -> Unit, cambiarPor: () -> Unit) { val f = x.food ?: return; val otros = if (f.g.isEmpty()) emptyList() else g.tabla.base.filter { it.g == f.g && it != f }.take(6)
     Hoja(cerrar) { Column { Text(f.n, style = Sub); Text(f.s, style = Nota) }
-        Gramos(g, x.g) { v -> g.cambiar(x.id) { it.copy(g = v, manual = true) } }; Text("${n0(f.en(x.g).k)} kcal", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Co.t2)
+        Gramos(g, x.g) { v -> g.cambiar(x.id) { it.copy(g = v, manual = true, cuenta = "") } }; Text("${n0(f.en(x.g).k)} kcal", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Co.t2)
         Comidas(g, x.meal) { m -> g.cambiar(x.id) { it.copy(meal = m, manual = true) } }
         if (otros.isNotEmpty()) { Text("¿Era otro?", style = Fuerte); FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { for (o in otros) Ficha(o.n, false, extra = n0(o.v.k)) { g.cambiar(x.id) { it.copy(dicho = it.dicho, food = o, aviso = o.n, manual = true) } } } }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Boton("Quitar", Modifier.weight(1f), color = Co.error) { cerrar(); g.quitar(x.id) }; Boton("Cambiar", Modifier.weight(1f), clic = cambiarPor); Boton("Hecho", Modifier.weight(1f), true, clic = cerrar) } } }
@@ -219,6 +220,34 @@ private fun NumUna(x: Double) = java.text.NumberFormat.getNumberInstance(ES).app
     EstadoIa.BAJANDO -> { Text(if (ia.pct > 0) "Descargando: ${ia.pct} %. Puedes seguir usando el móvil." else "Esperando wifi para descargar…", color = Co.t2); Barra(ia.pct / 100f, Co.ama); Boton("Cancelar") { ia.cancelar() } }
     EstadoIa.COMPROBANDO -> { Text("Comprobando el archivo…", color = Co.t2); LinearProgressIndicator(Modifier.fillMaxWidth(), Co.ama, Co.elev) }
     EstadoIa.FALTA -> { if (ia.pocaMemoria) Text("Este móvil tiene poca memoria y puede que no la aguante. Se recomiendan 6 GB.", color = Co.error); ia.error?.let { Text(it, color = Co.error) }; Boton("Descargar IA (2,5 GB, con wifi)", Modifier.fillMaxWidth(), true) { ia.descargar() }; if (p != null) Boton("Elegir archivo", Modifier.fillMaxWidth(), clic = p.elegirModelo) } } } }
+
+/* ======================= COACH ======================= */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable fun ChatCoach(g: Gramo, p: Puertas) { val c = g.coach; val foco = LocalFocusManager.current; val lista = androidx.compose.foundation.lazy.rememberLazyListState(); val ime = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    LaunchedEffect(c.mensajes.size, c.parcial.length / 40) { lista.animateScrollToItem(0) }
+    Column(Modifier.fillMaxSize().background(Co.fondo).statusBarsPadding().imePadding().padding(horizontal = 20.dp)) {
+        Fila(Modifier.padding(top = 16.dp, bottom = 12.dp).heightIn(min = 48.dp)) { Text("Coach", style = Titulo, modifier = Modifier.semantics { heading() }); if (c.mensajes.isNotEmpty()) Redondo(Ico.BORRAR, "Borrar la conversación") { c.borrar() } }
+        if (!g.conIa) { Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 120.dp), Arrangement.spacedBy(12.dp)) { Tarjeta { Text("El coach necesita la IA", style = Sub); Text("Habla contigo dentro del móvil, sin conexión, y ve tu diario, tu peso y tu objetivo.", color = Co.t2); EstadoDeIa(g) } }; return@Column }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), lista, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
+            if (c.pensando) item("ahora") { if (c.parcial.isBlank()) Box(Modifier.fillMaxWidth(.5f)) { Leyendo() } else Globo(Mensaje(false, c.parcial)) {} }
+            items(c.mensajes.asReversed(), { it.id }) { m -> Globo(m, { i -> g.tacto("tope"); c.usar(m, i) }) { h -> g.tacto("muelle"); c.deshacer(m, h) } }
+            if (c.mensajes.isEmpty()) item("inicio") { Tarjeta { Text("Pregúntame lo que quieras de tu comida", style = Sub); Text("Veo tu diario y puedo apuntar, cambiar o quitar cosas si me lo pides.", color = Co.t2)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { for (t in listOf("¿Qué ceno hoy?", "¿Cómo voy esta semana?", "¿Voy bien de proteína?", "Apunta un café con leche")) Ficha(t, false) { g.tacto("clic"); c.enviar(t) } } } }
+        }
+        g.ayudaVoz?.let { Text(it, style = Nota) }
+        Row(Modifier.padding(top = 8.dp, bottom = if (ime) 12.dp else 0.dp).then(if (ime) Modifier else Modifier.navigationBarsPadding().padding(bottom = 108.dp)), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            OutlinedTextField(c.pregunta, { c.pregunta = it }, Modifier.weight(1f).testTag("pregunta"), placeholder = { Text("Pregunta o pide algo", color = Co.t2) }, maxLines = 4, shape = RoundedCornerShape(28.dp),
+                keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = androidx.compose.ui.text.input.ImeAction.Send), keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { foco.clearFocus(); c.enviar() }),
+                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Co.texto, unfocusedBorderColor = Co.borde, cursorColor = Co.ama, focusedContainerColor = Co.sup, unfocusedContainerColor = Co.sup))
+            val vacio = c.pregunta.isBlank()
+            when { c.pensando -> Redondo(Ico.CERRAR, "Parar", tam = 56.dp) { c.parar() }
+                g.escuchando -> Redondo(Ico.ONDA, "Parar de dictar", fondo = Co.ama, color = Co.sobre, tam = 56.dp, clic = p.pararVoz)
+                vacio -> Redondo(Ico.MICRO, "Dictar", tam = 56.dp) { g.tacto("clic"); g.empiezaVoz(); foco.clearFocus(); p.voz() }
+                else -> Redondo(Ico.ENVIAR, "Enviar", fondo = Co.ama, color = Co.sobre, tam = 56.dp) { g.tacto("clic"); foco.clearFocus(); c.enviar() } } } } }
+@Composable private fun Globo(m: Mensaje, usar: (Idea) -> Unit = {}, deshacer: (Hecho) -> Unit) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), if (m.mio) Alignment.End else Alignment.Start) {
+    if (m.texto.isNotEmpty()) androidx.compose.foundation.text.selection.SelectionContainer { Text(m.texto, Modifier.widthIn(max = 310.dp).clip(RoundedCornerShape(24.dp)).background(if (m.mio) Co.texto else Co.sup).padding(horizontal = 18.dp, vertical = 12.dp), color = if (m.mio) Co.fondo else Co.texto) }
+    for (i in m.ideas) Tarjeta(pad = 18.dp, hueco = 10.dp) { Fila { Text(i.texto.replaceFirstChar { it.uppercase() }, Modifier.weight(1f)); Spacer(Modifier.width(12.dp)); Text(n0(i.nut.k), style = cifra(24)) }; Fila { Text("${n0(i.nut.p)} g de proteína", style = Nota); Boton("Añadir a ${COMIDAS[i.meal].lowercase()}") { usar(i) } } }
+    for (h in m.hechos) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).border(1.dp, Co.linea, RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp).heightIn(min = 48.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { if (h.deshacer != null) Icono(Ico.LISTO, 20.dp, Co.ama); Text(h.texto, Modifier.weight(1f)); if (h.deshacer != null) Boton("Deshacer") { deshacer(h) } } }
 
 /* ======================= PROGRESO ======================= */
 @Composable fun Progreso(g: Gramo) { val o = g.meta; val hoy = LocalDate.now(); val lunes = g.fecha.minusDays(g.fecha.dayOfWeek.value - 1L); val s = (0L..6).map { lunes.plusDays(it).let { x -> x to g.almacen.dia(x).total } }; val pas = s.filter { it.second.k > 0 && it.first < hoy }; var pesar by remember { mutableStateOf(false) }; var zonaPeso by remember { mutableStateOf(false) }; val p = g.perfil

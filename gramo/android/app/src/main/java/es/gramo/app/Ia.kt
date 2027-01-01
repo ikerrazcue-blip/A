@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import com.google.ai.edge.litertlm.*
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
 
@@ -23,10 +24,16 @@ interface Cerebro {
     val pocaMemoria: Boolean
     fun descargar(); fun cancelar(); fun borrar(); fun importar(u: Uri)
     /** Deja las instrucciones cargadas para que la primera respuesta sea rápida. */
-    fun preparar()
+    fun preparar(coach: Boolean = false)
     fun soltar(); fun cerrar()
     suspend fun leer(texto: String, comida: Int): String?
     suspend fun dividir(plato: String): String?
+    /** Número de la opción que es ese alimento, o 0 si no es ninguna. */
+    suspend fun elegir(nombre: String, opciones: List<String>): Int?
+    suspend fun ordenar(texto: String): String?
+    /** Conversa con [datos] de la app delante. [trozo] recibe la respuesta según sale. */
+    suspend fun conversar(datos: String, antes: List<Pair<String, String>>, texto: String, trozo: (String) -> Unit): String?
+    fun callar()
 }
 
 /** Instrucciones y ejemplos, guardados en assets con el mismo formato que usan las pruebas del modelo. */
@@ -48,9 +55,12 @@ class Ia(private val c: Context) : Cerebro {
     private val modelo = File(carpeta, "modelo.litertlm")
     private val parte = File(carpeta, "modelo.parte")
     private val encLeer = Encargo(c.assets.open("ia_leer.txt").bufferedReader().readText())
-    private val encDividir = Encargo(c.assets.open("ia_dividir.txt").bufferedReader().readText())
+    private fun encargo(n: String) = Encargo(c.assets.open("ia_$n.txt").bufferedReader().readText())
+    private val encDividir = encargo("dividir"); private val encElegir = encargo("elegir"); private val encOrdenes = encargo("ordenes"); private val encCoach = encargo("coach")
     private var motor: Engine? = null
-    private var lista: Conversation? = null
+    /** Como mucho hay dos conversaciones abiertas: una con las instrucciones listas y la del coach. */
+    private var lista: Pair<Encargo, Conversation>? = null
+    private var coach: Pair<String, Conversation>? = null
     @Volatile private var enUso: Conversation? = null
     @Volatile private var vivo = true
 
@@ -108,28 +118,38 @@ class Ia(private val c: Context) : Cerebro {
     override fun borrar() = tarea { apagar(); modelo.delete(); poner(EstadoIa.FALTA) }
 
     private fun encendido() = motor ?: Engine(EngineConfig(modelPath = modelo.path, backend = Backend.CPU(), cacheDir = c.cacheDir.path)).also { it.initialize(); motor = it }
-    private fun charla(e: Encargo) = encendido().createConversation(ConversationConfig(
-        systemInstruction = Contents.of(e.sistema), initialMessages = e.turnos.flatMap { listOf(Message.user(it.first), Message.model(it.second)) },
-        prefillPrefaceOnInit = true, maxOutputToken = 260, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1)))
-    private fun apagar() { lista?.close(); lista = null; motor?.close(); motor = null }
+    private fun charla(e: Encargo, datos: String = "", antes: List<Pair<String, String>> = emptyList()) = encendido().createConversation(ConversationConfig(
+        systemInstruction = Contents.of(e.sistema + datos), initialMessages = (e.turnos + antes).flatMap { listOf(Message.user(it.first), Message.model(it.second)) },
+        prefillPrefaceOnInit = true, maxOutputToken = 420, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1)))
+    private fun apagar() { lista?.second?.close(); lista = null; coach?.second?.close(); coach = null; motor?.close(); motor = null }
 
-    override fun preparar() { if (estado == EstadoIa.LISTA) tarea { if (lista == null) lista = charla(encLeer) } }
+    private fun lista(e: Encargo): Conversation { lista?.let { if (it.first === e) return it.second; lista = null; it.second.close() }; return charla(e).also { lista = e to it } }
+    override fun preparar(coach: Boolean) { if (estado == EstadoIa.LISTA) tarea { if (!coach) { this.coach?.second?.close(); this.coach = null }; lista(if (coach) encOrdenes else encLeer) } }
 
-    private suspend fun pedir(e: Encargo, texto: String): String? = suspendCancellableCoroutine { k ->
+    private suspend fun enCola(f: () -> String): String? = suspendCancellableCoroutine { k ->
         if (!vivo) { k.resume(null); return@suspendCancellableCoroutine }
-        k.invokeOnCancellation { runCatching { enUso?.cancelProcess() } }
-        cola.execute {
-            if (!k.isActive) return@execute
-            val r = try {
-                val cv = (if (e === encLeer) lista else null) ?: run { lista?.close(); charla(e) }
-                lista = null; enUso = cv
-                try { cv.sendMessage(texto).toString() } finally { enUso = null; cv.close() }
-            } catch (t: Throwable) { lista = null; null }
-            if (k.isActive) k.resume(r)
-        }
+        k.invokeOnCancellation { callar() }
+        cola.execute { if (!k.isActive) return@execute
+            val r = try { f() } catch (t: Throwable) { null } finally { enUso = null }
+            if (k.isActive) k.resume(r) }
     }
+    /** Cada pregunta empieza de cero con sus instrucciones, para que una frase no influya en la siguiente. */
+    private suspend fun pedir(e: Encargo, texto: String) = enCola { val cv = lista(e); lista = null; enUso = cv; try { cv.sendMessage(texto).toString() } finally { enUso = null; cv.close() } }
     override suspend fun leer(texto: String, comida: Int) = pedir(encLeer, "[${COMIDAS[comida].lowercase()}] " + texto.trim().replace(Regex("\\s*\\n\\s*"), ", ").take(600))
     override suspend fun dividir(plato: String) = pedir(encDividir, plato.take(80))
+    override suspend fun elegir(nombre: String, opciones: List<String>) = pedir(encElegir, nombre.take(80) + opciones.mapIndexed { i, o -> "\n${i + 1}. $o" }.joinToString(""))?.let { Regex("\\d+").find(it)?.value?.toIntOrNull() }
+    override suspend fun ordenar(texto: String) = pedir(encOrdenes, texto.trim().take(700))
+    override suspend fun conversar(datos: String, antes: List<Pair<String, String>>, texto: String, trozo: (String) -> Unit) = enCola {
+        val cv = coach?.takeIf { it.first == datos && it.second.getTokenCount() < 2600 }?.second ?: run { coach?.second?.close(); coach = null; charla(encCoach, "\n\n" + datos, antes).also { coach = datos to it } }
+        enUso = cv; val fin = CountDownLatch(1); val todo = StringBuilder(); var mal: Throwable? = null
+        cv.sendMessageAsync(texto.take(1500), object : MessageCallback {
+            override fun onMessage(message: Message) { todo.append(message.toString()); trozo(todo.toString()) }
+            override fun onDone() = fin.countDown()
+            override fun onError(throwable: Throwable) { mal = throwable; fin.countDown() } })
+        fin.await()
+        if (mal != null) { coach?.second?.close(); coach = null; if (todo.isEmpty()) throw mal!! }
+        todo.toString() }
+    override fun callar() { runCatching { enUso?.cancelProcess() } }
 
     /** Libera la memoria al salir de la app; se vuelve a cargar al entrar en Anotar. */
     override fun soltar() { if (vivo) cola.execute { runCatching { apagar() } } }

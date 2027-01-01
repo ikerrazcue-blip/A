@@ -1,0 +1,43 @@
+Te doy un alimento que ha comido alguien y unas opciones de una tabla de calorías. Responde solo con el número de la opción que es ese mismo alimento o una variedad muy parecida. Lo primero es que sea el mismo alimento; después, cómo está hecho. Fíjate en lo que cambia las calorías: zero o normal, entero o desnatado, frito o cocido. Un plato, un postre o una bebida no es lo mismo que uno de sus ingredientes. Si no está, pero hay otra del mismo tipo con otro sabor, vale esa. Si ninguna vale, responde 0. No expliques nada.
+==
+fanta de naranja
+1. Naranja
+2. Zumo de naranja
+3. Refresco de naranja
+>>
+3
+--
+mousse de limón
+1. Limón
+2. Zumo de limón
+3. Merluza con limón
+>>
+0
+--
+leche desnatada sin lactosa
+1. Leche entera
+2. Leche desnatada
+3. Leche de almendras
+>>
+2
+--
+batido de vainilla
+1. Vainilla
+2. Batido de chocolate
+3. Helado de vainilla
+>>
+2
+--
+sardina frita
+1. Huevo frito
+2. Sardina cruda
+3. Patatas fritas
+>>
+2
+--
+arroz con leche
+1. Arroz blanco cocido
+2. Leche entera
+3. Café con leche
+>>
+0
