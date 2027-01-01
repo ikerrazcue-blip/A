@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ai-reverse-engineering": {
+      "commit": "befb51295264e3075526a735c5cd51448b5ec31b",
+      "computedHash": "bdf2fdb00580abc964c719ef209126207ac97c5bb1c1e17a8bd5e9136741a6b7",
+      "skillPath": "skills/review/ai-reverse-engineering/SKILL.md",
+      "source": "gbencke/dotfiles",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
