@@ -22,23 +22,26 @@ for(const[t,w]of CASES){const r=await p.evaluate(([t,m])=>parse(t,1).map(o=>o.ba
 console.log(CASES.length-bad+'/'+CASES.length+' frases');
 const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok ':'MAL',n)};
 ok('todos los nombres de Buscar se entienden',await p.evaluate(()=>FOODS.every(f=>{const r=parse(sayable(f.n),0);return r.length===1&&r[0].f===f})));
-await p.click('[data-t=nota]');await p.fill('#txt','desayuno: 2 huevos, 80 g avena\ncomida: 150 g pollo, 180 g arroz, jamón serrano');
+await p.click('nav [data-t=nota]');await p.fill('#txt','desayuno: 2 huevos, 80 g avena\ncomida: 150 g pollo, 180 g arroz, jamón serrano');
 await p.fill('[data-g^="Copos"]','60');await p.press('[data-g^="Copos"]','Tab');
 if(process.argv[2])await p.screenshot({path:process.argv[2]+'/1.png'});
 await p.click('#add');ok('guarda y deja lo no encontrado',await p.evaluate(()=>items(day).length===4&&items(day)[1].g===60&&$('txt').value==='jamon serrano'));
 await p.click('[data-new]');await p.fill('#n-k','240');await p.fill('#n-p','30');await p.fill('#n-c','0.5');await p.fill('#n-f','13');await p.click('#n-ok');ok('alimento propio reconocido',await p.evaluate(()=>parsed()[0].f?.k===240));
-await p.click('[data-t=hoy]');await p.evaluate(()=>{$('toast').hidden=true});await p.click('[data-rm]');ok('borra',await p.evaluate(()=>items(day).length===3));await p.click('#undo');ok('deshace',await p.evaluate(()=>items(day).length===4));
+await p.click('#v-nota [data-t=hoy]');await p.evaluate(()=>{OPEN=new Set([0,1,2,3]);draw();$('toast').hidden=true});await p.click('[data-rm]');ok('borra',await p.evaluate(()=>items(day).length===3));await p.click('#undo');ok('deshace',await p.evaluate(()=>items(day).length===4));
 await p.reload({waitUntil:'domcontentloaded'});ok('persiste al recargar',await p.evaluate(()=>items(day).length===4&&CUSTOM.length===1));
-await p.click('[data-fav]');ok('favorito',await p.evaluate(()=>prof().favs.length===1));
+await p.evaluate(()=>{OPEN=new Set([0,1,2,3]);draw()});await p.click('[data-fav]');ok('favorito',await p.evaluate(()=>prof().favs.length===1));
 await p.click('[data-set]');await p.click('#s-ok');await p.evaluate(()=>{$('toast').hidden=true});await p.click('[data-plus="3"]');
 await p.click('#quick [data-q="0"]');ok('favorito con un toque en Cena',await p.evaluate(()=>items(day).length===5&&items(day)[4].meal===3));
 await p.evaluate(()=>{$('toast').hidden=true});await p.click(`[data-q="${await p.evaluate(()=>Q.length-1)}"]`);ok('comida guardada',await p.evaluate(()=>items(day).length===7));await p.click('#undo');
-await p.click('[data-t=hoy]');await p.evaluate(()=>{$('toast').hidden=true});await p.click('[data-agua="1"]');await p.click('[data-agua="1"]');await p.fill('#l-pasos','6200');await p.press('#l-pasos','Tab');await p.fill('#l-nota','Bien <b>');await p.press('#l-nota','Tab');
+await p.click('#v-nota [data-t=hoy]');await p.evaluate(()=>{$('toast').hidden=true});await p.click('[data-agua="1"]');await p.click('[data-agua="1"]');await p.fill('#l-pasos','6200');await p.press('#l-pasos','Tab');await p.fill('#l-nota','Bien <b>');await p.press('#l-nota','Tab');
 await p.fill('#l-sup','Creatina');await p.click('#supadd');await p.click('[data-sup="0"]');await p.click('[data-fav]');await p.click('[data-rm]');await p.click('#undo');
 ok('agua, pasos, nota y suplementos no se pierden al editar comida',await p.evaluate(()=>{const x=dayDoc(day);return x.agua===500&&x.pasos===6200&&x.nota==='Bien <b>'&&x.supl[0]==='Creatina'&&x.items.length===5}));
-await p.click('.days button:not([aria-current])');ok('otro día va aparte',await p.evaluate(()=>!dayDoc(day).agua&&!items(day).length));await p.evaluate(()=>{day=iso(new Date());const k={};[74,73.4,73.1,72.2].forEach((v,i)=>k[shift(day,i*7-21)]=v);setProf({kgs:k,pmin:70,pmax:73});draw()});
+await p.click('.days button:not([aria-current])');ok('otro día va aparte',await p.evaluate(()=>!dayDoc(day).agua&&!items(day).length));await p.evaluate(()=>{day=iso(new Date());for(let i=1;i<7;i++)setItems(shift(day,-i),[{id:'x'+i,n:'Ejemplo',g:100,meal:1,k:goal().k*(i===2?1.2:1),p:120,c:200,f:60,b:0,s:'USDA'}]);const k={};[74,73.4,73.1,72.2].forEach((v,i)=>k[shift(day,i*7-21)]=v);setProf({kgs:k,pmin:70,pmax:73});draw()});
 await p.route('**/world.openfoodfacts.org/**',r=>r.fulfill({json:{products:[{product_name:'Barrita X',brands:'Y',nutriments:{'energy-kcal_100g':400,proteins_100g:20,carbohydrates_100g:40,fat_100g:15}}]},headers:{'access-control-allow-origin':'*'}}));
-await p.click('[data-t=nota]');await p.fill('#txt','barrita rara');await p.click('[data-off]');await p.click('[data-i="0"]');ok('producto de marca (respuesta simulada)',await p.inputValue('#n-k')==='400');await p.click('#n-no');
-for(const t of['menu','nota','evo','obj','hoy']){await p.evaluate(()=>{$('toast').hidden=true});await p.click(`[data-t=${t}]`);ok(t+' sin desbordar',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.argv[2])await p.screenshot({path:process.argv[2]+'/'+t+'.png',fullPage:true})}
+await p.click('nav [data-t=nota]');await p.fill('#txt','un plato de lentejas, dos huevos cocidos y un yogur');ok('pregunta qué yogur y no deja guardar',await p.evaluate(()=>$('add').disabled&&$('estado').textContent==='Falta elegir yogur'));
+if(process.argv[2])await p.screenshot({path:process.argv[2]+'/1.png'});
+await p.click('[data-f="Yogur griego"]');ok('al elegir se puede guardar',await p.evaluate(()=>!$('add').disabled&&parsed()[2].f.n==='Yogur griego'));
+await p.fill('#txt','barrita rara');await p.click('[data-off]');await p.click('[data-i="0"]');ok('producto de marca (respuesta simulada)',await p.inputValue('#n-k')==='400');await p.click('#n-no');
+for(const t of['menu','nota','evo','obj','hoy']){await p.evaluate(()=>{$('toast').hidden=true});await p.evaluate(t=>{if(t==='hoy')OPEN=new Set([0]);show(t)},t);ok(t+' sin desbordar',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.argv[2])await p.screenshot({path:process.argv[2]+'/'+t+'.png',fullPage:true})}
 ok('menú cerca del objetivo',await p.evaluate(()=>{for(let i=0;i<50;i++){newMenu();const k=menu.flat().reduce((t,x)=>t+nut(x.f,x.g).k,0);if(Math.abs(k/goal().k-1)>.1)return false}return true}));
 ok('sin errores de página '+errs,!errs.length);await b.close();process.exit(bad?1:0)})();

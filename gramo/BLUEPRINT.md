@@ -10,7 +10,7 @@ Alcance: solo información pública, vista en resultados de búsqueda el 2027-01
 | USR-1 | Descripción de la lista y el audio dada por el usuario | Directa |
 | UI-1 | Siete capturas aportadas por el usuario, 2027-01-01 | Directa; solo muestran que el control existe |
 
-| Función | Estado | Evidencia | En Migas |
+| Función | Estado | Evidencia | En Gramo |
 |---|---|---|---|
 | Lista escrita que se convierte en alimentos | Inferida | USR-1, DOC-2 | Sí, intérprete local |
 | ¿La lista es de pago? | Contradictoria | USR-1 dice que sí; DOC-1, que el texto es gratis | Gratis |
@@ -22,7 +22,7 @@ Alcance: solo información pública, vista en resultados de búsqueda el 2027-01
 | Código de barras, foto, sincronización de salud, coach, lista de la compra | Inferida; la sincronización, observada (UI-1) | No |
 | Fórmulas internas, pantallas, API | Desconocida | – | Diseño propio |
 
-## Reglas de Migas
+## Reglas de Gramo
 - Objetivo: Mifflin-St Jeor por actividad; nunca por debajo del metabolismo basal salvo que se escriban las calorías a mano.
 - Sin cantidad se usa una ración supuesta y se avisa. Lo que no se reconoce no se inventa: se muestra como no encontrado.
 - Nutrientes: USDA SR Legacy (`foods.txt` enlaza cada nombre con su ficha). Platos (`recipes.txt`): calculados por ingredientes.

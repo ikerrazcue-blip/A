@@ -1,4 +1,4 @@
-# Migas
+# Gramo
 
 Diario de comidas personal: escribes o dictas una lista y la convierte en alimentos, calorías y macros.
 `index.html` es la app completa y se abre sola en el navegador, sin servidor.
