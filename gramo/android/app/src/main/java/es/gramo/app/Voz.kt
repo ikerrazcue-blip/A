@@ -7,10 +7,9 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import org.json.JSONObject
 
 /** Dictado del sistema. Usa el reconocimiento dentro del móvil si existe; si no, el servicio normal. Todo en el hilo principal. */
-class Voz(private val a: Activity, private val avisar: (JSONObject) -> Unit) : RecognitionListener {
+class Voz(private val a: Activity, private val escucha: (Boolean) -> Unit, private val oido: (String, Boolean) -> Unit, private val fallo: (String) -> Unit) : RecognitionListener {
     private var r: SpeechRecognizer? = null
     private var local = false
 
@@ -32,12 +31,12 @@ class Voz(private val a: Activity, private val avisar: (JSONObject) -> Unit) : R
     fun parar() { r?.stopListening() }
     fun cerrar() { r?.destroy(); r = null }
 
-    private fun estado(on: Boolean) = avisar(JSONObject().put("tipo", "estado").put("on", on))
-    private fun error(t: String) = avisar(JSONObject().put("tipo", "error").put("texto", t))
+    private fun estado(on: Boolean) = escucha(on)
+    private fun error(t: String) { estado(false); fallo("$t También puedes usar el micrófono del teclado.") }
     private fun texto(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
 
-    override fun onPartialResults(b: Bundle?) { texto(b).takeIf { it.isNotBlank() }?.let { avisar(JSONObject().put("tipo", "parcial").put("texto", it)) } }
-    override fun onResults(b: Bundle?) { texto(b).takeIf { it.isNotBlank() }?.let { avisar(JSONObject().put("tipo", "final").put("texto", it)) }; estado(false); cerrar() }
+    override fun onPartialResults(b: Bundle?) { texto(b).takeIf { it.isNotBlank() }?.let { oido(it, false) } }
+    override fun onResults(b: Bundle?) { texto(b).takeIf { it.isNotBlank() }?.let { oido(it, true) }; estado(false); cerrar() }
     override fun onError(e: Int) {
         // 12 y 13: el reconocimiento local no tiene español descargado. Se prueba con el normal.
         if (local && (e == 12 || e == 13)) return empezar(false)

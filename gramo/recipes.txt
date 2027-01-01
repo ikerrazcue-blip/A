@@ -1,7 +1,7 @@
 # Nombre|alias|gramos por unidad|medidas|Alimento:g,...|peso final del plato
 Café con leche|cafe con leche;cortado;cafe latte|200|taza:200,vaso:200|Café solo:50,Leche semidesnatada:150|200
 Tortilla de patatas|tortilla de patata;tortilla española;pincho de tortilla|130|pincho:130,porcion:130,trozo:130|Patata cocida:500,Huevo:300,Cebolla:100,Aceite de oliva:50|900
-Gazpacho|gazpacho;salmorejo|250|vaso:200,plato:250,bol:250|Tomate:700,Pepino:100,Pimiento verde:60,Ajo:3,Aceite de oliva:40,Pan blanco de barra:40|1000
+Gazpacho|gazpacho|250|vaso:200,plato:250,bol:250|Tomate:700,Pepino:100,Pimiento verde:60,Ajo:3,Aceite de oliva:40,Pan blanco de barra:40|1000
 Pan con tomate|pan con tomate;tostada con tomate;pan tumaca|85||Tostada de pan:40,Tomate:40,Aceite de oliva:5|85
 Paella de pollo|paella|350|plato:350|Arroz blanco cocido:600,Muslo de pollo crudo:300,Pimiento rojo:80,Judías verdes cocidas:80,Salsa de tomate:60,Aceite de oliva:50|1100
 Lentejas guisadas con chorizo|lenteja con chorizo;lenteja estofada;lenteja guisada|300|plato:300|Lentejas cocidas:600,Chorizo fresco:80,Patata cocida:150,Zanahoria:80,Cebolla:80,Aceite de oliva:25|1200
@@ -11,3 +11,27 @@ Pasta boloñesa|pasta boloñesa;espagueti a la boloñesa;macarron con carne;maca
 Guacamole|guacamole|50|cucharada:15|Aguacate:300,Tomate:60,Cebolla:30,Limón:20|410
 Sándwich mixto|sandwich mixto;sandwich de jamon y queso;bikini|130||Pan de molde blanco:56,Jamón cocido:35,Queso gouda o de barra:30,Mantequilla:5|124
 Arroz a la cubana|arroz a la cubana|350|plato:350|Arroz blanco cocido:200,Huevo frito:46,Salsa de tomate:80,Aceite de oliva:5|331
+Salmorejo|salmorejo|250|vaso:200,plato:250,bol:250|Tomate:1000,Pan blanco de barra:200,Aceite de oliva:100,Ajo:5|1300
+Croquetas|croqueta;croqueta de jamon;croqueta de pollo;croqueta casera|30|unidad:30,plato:180|Leche entera:500,Harina de trigo:60,Mantequilla:50,Jamón cocido:120,Pan rallado:80,Huevo:60,Aceite de oliva:60|850
+Fabada|fabada;fabada asturiana;cocido asturiano|350|plato:350|Alubias blancas cocidas:900,Chorizo fresco:120,Morcilla:100,Beicon cocinado:80,Cebolla:80,Aceite de oliva:15|1600
+Cocido completo|cocido;cocido madrileño;puchero|400|plato:400|Garbanzos cocidos:500,Patata cocida:250,Zanahoria:150,Repollo:250,Muslo de pollo crudo:250,Chorizo fresco:80,Filete de ternera a la plancha:150|1800
+Cachopo|cachopo;san jacobo|250|unidad:250|Filete de ternera a la plancha:250,Jamón cocido:50,Queso gouda o de barra:60,Pan rallado:45,Huevo:50,Aceite de oliva:30|470
+Huevos rotos|huevo roto;huevo estrellado;huevo roto con jamon;huevo estrellado con jamon|300|plato:300|Huevo frito:100,Patatas fritas:170,Jamón cocido:30|300
+Pisto|pisto;pisto manchego;ratatouille|250|plato:250|Calabacín:400,Berenjena:200,Pimiento verde:200,Cebolla:150,Tomate triturado:400,Aceite de oliva:50|1000
+Patatas bravas|patata brava;brava|200|plato:200,tapa:150,racion:250|Patatas fritas:200,Salsa de tomate:40,Mayonesa:10|250
+Albóndigas en salsa|albondiga;albondiga en salsa;albondiga con tomate|250|unidad:40,plato:250|Ternera picada 10 % grasa, cruda:500,Pan rallado:40,Huevo:50,Salsa de tomate:300,Aceite de oliva:25|800
+Potaje de garbanzos|potaje;potaje de garbanzo;garbanzo con espinaca|300|plato:300|Garbanzos cocidos:600,Espinacas:200,Bacalao crudo:150,Huevo cocido:50,Aceite de oliva:30|1200
+Ensalada mixta|ensalada mixta;ensalada;ensalada completa|250|plato:250,bol:250|Lechuga:100,Tomate:80,Cebolla:20,Atún en aceite escurrido:30,Huevo cocido:25,Aceite de oliva:10|265
+Ensalada césar|ensalada cesar|300|plato:300|Lechuga:150,Pechuga de pollo a la plancha:80,Tostada de pan:20,Parmesano:15,Mayonesa:25|290
+Poke de salmón|poke;poke de salmon;poke bowl|400|bol:400,plato:400|Arroz blanco cocido:180,Salmón crudo:100,Aguacate:50,Pepino:40,Edamame:30,Salsa de soja:10|410
+Sushi|sushi;maki;nigiri|30|unidad:30,bandeja:240|Arroz blanco cocido:180,Salmón crudo:60|240
+Kebab|kebab;durum;doner;shawarma|350|unidad:350|Pan de pita:110,Pechuga de pollo a la plancha:130,Lechuga:40,Tomate:40,Mayonesa:30|350
+Torrija|torrija|100|unidad:100|Pan blanco de barra:300,Leche entera:400,Huevo:100,Azúcar:60,Aceite de oliva:50|850
+Burrito|burrito;fajita;taco|200|unidad:200|Tortilla de trigo:60,Ternera picada 10 % grasa, cruda:70,Alubias negras cocidas:40,Queso cheddar:15,Tomate:25|205
+Macarrones con queso|macarron con queso;mac and cheese;pasta con queso|300|plato:300|Pasta cocida:220,Queso cheddar:40,Leche entera:40|300
+Espaguetis a la carbonara|carbonara;espagueti a la carbonara;pasta carbonara|300|plato:300|Pasta cocida:220,Beicon cocinado:25,Nata para montar:30,Huevo:25,Parmesano:10|310
+Arroz tres delicias|arroz tres delicia;arroz frito|250|plato:250|Arroz blanco cocido:180,Huevo:25,Jamón cocido:20,Guisantes cocidos:20,Zanahoria:10,Aceite de girasol:10|265
+Porridge de avena|porridge;gacha;gacha de avena;avena con leche|250|bol:250,plato:250|Copos de avena:40,Leche semidesnatada:210|250
+Batido de proteínas|batido de proteina;batido proteico;batido de proteina con leche|330|vaso:330|Proteína whey en polvo:30,Leche semidesnatada:300|330
+Calimocho|calimocho;kalimotxo;tinto de verano|300|vaso:300,jarra:500|Vino tinto:150,Refresco de cola:150|300
+Cubata|cubata;copa;ron con cola;gin tonic;gintonic|250|copa:250,vaso:250|Ron, vodka o ginebra:50,Refresco de cola:200|250

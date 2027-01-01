@@ -23,13 +23,17 @@ for n, al, key, u, m, g in rows('foods.txt'):
     add(n, al, v, u, m, g, 'USDA: ' + key)
 by = {f['n']: f for f in foods}
 for n, al, u, m, ing, tot in rows('recipes.txt'):
-    parts = [p.rsplit(':', 1) for p in re.split(r',(?=[A-ZÁÉÍÓÚ])', ing)]
+    parts = re.findall(r'([^:]+):([\d.]+)(?:,|$)', ing)
     miss = [p for p, _ in parts if p not in by]
     if miss: bad.append(f'{n}: faltan {miss}'); continue
     v = [round(sum(by[p][c] * float(g) for p, g in parts) / float(tot), 1) for c in 'kpcfb']
     add(n, al, v, u, m, '', 'Receta calculada con datos USDA')
+for n, al, v, u, m, g in rows('aprox.txt'):
+    add(n, al, [float(x) for x in v.split(';')], u, m, g, 'Aproximado, sin ficha oficial')
 if bad: sys.exit('\n'.join(bad))
 if (here/'template.html').exists():
     data = '[\n' + ',\n'.join(json.dumps(f, ensure_ascii=False, separators=(',', ':')) for f in foods) + '\n]'
     (here/'index.html').write_text((here/'template.html').read_text().replace('/*FOODS*/[]', data.replace('<', '\\u003c')))
+as_ = here/'android/app/src/main/assets'; as_.mkdir(parents=True, exist_ok=True)
+(as_/'alimentos.json').write_text(json.dumps(foods, ensure_ascii=False, separators=(',', ':')))
 print(len(foods), 'alimentos,', len(aliases), 'formas de nombrarlos')

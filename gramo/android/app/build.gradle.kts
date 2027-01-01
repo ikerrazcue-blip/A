@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 // La firma vive fuera del repositorio: firma.properties con archivo, clave y alias.
@@ -15,8 +16,8 @@ android {
         applicationId = "es.gramo.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         ndk { abiFilters += (findProperty("abi") as String? ?: "arm64-v8a") }
     }
     signingConfigs {
@@ -27,24 +28,22 @@ android {
             keyPassword = firma.getProperty("clave")
         }
     }
+    buildFeatures { compose = true }
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "3g"; it.systemProperty("robolectric.graphicsMode", "NATIVE"); System.getProperty("fotos")?.let { f -> it.systemProperty("fotos", f) }; System.getProperty("espejo")?.let { u -> it.systemProperty("robolectric.dependency.repo.url", u) } } } }
     buildTypes { release { isMinifyEnabled = false; signingConfig = signingConfigs.findByName("propia") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
-dependencies { implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0") }
-
-// La web es la misma que en el navegador; aquí solo cambia la letra, que va dentro de la app.
-val copiarWeb by tasks.registering {
-    val origen = rootProject.file("../index.html")
-    val destino = file("src/main/assets/index.html")
-    inputs.file(origen); outputs.file(destino)
-    doLast {
-        val enlace = Regex("<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com[^>]*>")
-        val t = origen.readText()
-        check(enlace.containsMatchIn(t))
-        destino.writeText(t.replace(enlace, "<style>@font-face{font-family:Onest;src:url(fonts/onest.woff2) format('woff2');font-weight:400 700}</style>"))
-    }
+dependencies {
+    implementation(platform("androidx.compose:compose-bom:2025.12.00"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
+    testImplementation(platform("androidx.compose:compose-bom:2025.12.00"))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("junit:junit:4.13.2")
 }
-tasks.named("preBuild") { dependsOn(copiarWeb) }

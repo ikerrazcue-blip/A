@@ -13,12 +13,14 @@ Para añadir alimentos, edita `foods.txt` o `recipes.txt` y la interfaz en `temp
 
 ## Android
 
-`android/` mete la misma `index.html` en una app con vibración, dictado del sistema e IA dentro del móvil.
+`android/` es una app nativa (Kotlin y Jetpack Compose) con los mismos datos; `build.py` también genera su `alimentos.json`.
 
 ```bash
-cd android && gradle :app:assembleRelease      # necesita el SDK de Android 36
+cd android && gradle :app:testDebugUnitTest :app:assembleRelease      # SDK de Android 36 y Java 21
 ```
 
-- La firma se lee de `android/firma.properties` (`archivo`, `clave`, `alias`), que no está en el repositorio. Sin la misma clave, una versión nueva no se instala encima de la anterior.
-- IA: Gemma 4 E2B (Apache 2.0) con LiteRT-LM. Se descarga desde la app (2,5 GB). Solo propone ingredientes y gramos; las calorías salen siempre de la tabla.
-- `-Pabi=x86_64` compila para el emulador. Plan de los controles físicos: `CONTROLES.md`.
+- **Lectura:** `Ia.kt` pasa la frase entera a Gemma 4 E2B (LiteRT-LM, dentro del móvil), que devuelve momento, gramos y alimento. `Lector.kt` busca cada alimento en la tabla. Si es un plato que no está, la IA lo separa en ingredientes y se calcula con ellos. La IA nunca pone calorías.
+- Las instrucciones y ejemplos del modelo están en `assets/ia_leer.txt` e `ia_dividir.txt`. Sin el modelo descargado (2,5 GB) se usa una lectura sencilla.
+- **Piezas físicas:** `Piezas.kt`, `Tacto.kt`, `Sonido.kt`. Plan en `CONTROLES.md`.
+- **Firma:** se lee de `android/firma.properties` (`archivo`, `clave`, `alias`), que no está en el repositorio. Sin la misma clave, una versión nueva no se instala encima de la anterior.
+- `-Pabi=x86_64` compila para el emulador. `aprox.txt` reúne los pocos alimentos sin ficha oficial; la app los marca como aproximados.

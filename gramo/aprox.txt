@@ -1,0 +1,8 @@
+# Alimentos corrientes sin ficha en USDA. Valores medios orientativos por 100 g; la app los marca como aproximados.
+# Nombre|alias|kcal;proteína;hidratos;grasa;fibra|gramos por unidad|medidas|grupo
+Jamón serrano|jamon serrano;jamon iberico;jamon curado;jamon|250;31;0.3;14;0|30|loncha:12,plato:80,racion:80|cerdo
+Bebida de avena|leche de avena;bebida de avena|45;1;7.5;1.3;0.8|200|vaso:200,taza:200|leche
+Churros|churro;porra|360;5;40;20;2|40|unidad:40,racion:160|
+Pan con chocolate (napolitana)|napolitana;napolitana de chocolate;palmera;ensaimada|430;7;48;23;2|90|unidad:90|
+Cerveza sin alcohol|cerveza sin alcohol;cerveza sin;cerveza 0;cerveza cero|27;0.3;5.5;0.1;0|330|lata:330,caña:200,vaso:200,tercio:330|cerveza
+Agua|agua;agua con gas;agua mineral|0;0;0;0;0|200|vaso:200,taza:200,botellin:500|

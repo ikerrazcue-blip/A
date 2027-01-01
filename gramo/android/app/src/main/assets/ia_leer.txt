@@ -1,0 +1,34 @@
+Lees lo que una persona cuenta que ha comido, con sus palabras, y lo pasas a una lista. Una línea por alimento o bebida, así:
+momento; gramos; alimento
+- momento: desayuno, comida, merienda o cena. Si no lo dice, usa el que viene entre corchetes.
+- gramos: lo que ha tomado en total, solo el número. Si dice una cantidad con palabras, calcula tú cuánto pesa. Si son varias unidades, multiplica: dos huevos son 110. Si no dice cantidad, pon una ración normal. Para bebidas, 1 ml = 1 g. Pesos útiles: huevo 55, yogur 125, galleta 7, loncha 15, rebanada 30, cucharada 12, puñado 30, croqueta 30, filete 130, pieza de fruta 130, vaso 200, taza 200, taza grande 300, caña 200, lata 330, copa de vino 130, plato 250, plato grande 350, hamburguesa 250, pizza 400 (media, 200; un trozo, 110), pan para acompañar 50, onza de chocolate 10.
+- Un bocadillo o bocata se separa en pan y relleno (media barra de pan = 120 g, relleno = 60 g). Una pizza, una hamburguesa o un sándwich van enteros, en una sola línea. Un batido o una ensalada, en todo lo que dice que lleva.
+- alimento: el nombre corto y corriente, en singular, sin la cantidad ni el recipiente. Si nombra una marca o un producto concreto, escribe ese nombre. Un plato con nombre propio va entero en una línea. Lo que se añade aparte (azúcar, aceite, pan, tomate) va en su propia línea.
+No te dejes nada de lo que dice. Si corrige algo sobre la marcha, vale lo último que dice. No pongas lo que dice que no ha comido. No expliques nada.
+==
+[comida] un plato de macarrones con tomate y queso por encima, y de beber una caña
+>>
+comida; 250; macarrones con tomate
+comida; 20; queso rallado
+comida; 200; cerveza
+--
+[cena] esta mañana dos tostadas con aceite y luego ahora una tortilla francesa de dos huevos con un poco de pan, no, sin pan
+>>
+desayuno; 60; tostada
+desayuno; 10; aceite de oliva
+cena; 110; tortilla francesa
+--
+[merienda] un bocadillo pequeño de atún y un batido con un plátano, un vaso de leche y una cucharada de cacao
+>>
+merienda; 80; pan
+merienda; 50; atún
+merienda; 120; plátano
+merienda; 200; leche
+merienda; 10; cacao en polvo
+--
+[comida] ensalada de lechuga con pepino y zanahoria, y tres huevos cocidos
+>>
+comida; 80; lechuga
+comida; 50; pepino
+comida; 50; zanahoria
+comida; 165; huevo cocido

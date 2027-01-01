@@ -6,16 +6,16 @@ Cada pieza tiene recorrido, muescas, tope y vuelta; lo que se ve, lo que suena y
 | Pieza | Dónde | Gesto | Tacto | Estado |
 |---|---|---|---|---|
 | Palanca | Guardar comida | Arrastrar el tirador por la regla hasta el tope; si se suelta antes, vuelve | 11 muescas cada vez más fuertes y golpe seco | Hecha |
-| Pulsador | Vasos de agua, suplementos | Tocar | Un clic | Hecha (falta que se hunda) |
-| Rueda | Gramos de un alimento | Girar; rápido salta de 10 en 10, lento de 5 en 5 | Una muesca por salto, más marcada cada 50 g | Siguiente |
-| Báscula | Pesarme | Deslizar una regla bajo una aguja fija | Muesca cada 0,1 kg, fuerte cada kilo | Después |
+| Pulsador | Vasos de agua, suplementos | Tocar | El botón se hunde y hace clic | Hecha |
+| Rueda | Gramos de un alimento | Deslizar la regla bajo la aguja | Una muesca cada 5 g, más marcada cada 50 g; tiene inercia | Hecha |
+| Báscula | Pesarme | Deslizar una regla bajo una aguja fija | Muesca cada 0,1 kg, fuerte cada kilo | Hecha |
 | Cerrojo | Borrar modelo o restaurar copia | Mantener y girar un cuarto de vuelta | Tensión que crece y suelta al final | Después |
 | Sello | Cerrar el día | Mantener pulsado hasta que estampa | Golpe grave | Por decidir |
 
 ## Motor
-- `tacto(gesto, fuerza)` en la web; gestos: `muesca`, `clic`, `tope`, `muelle`.
+- `tacto(gesto, fuerza)`; gestos: `muesca`, `clic`, `tope`, `muelle`.
 - En la APK, `Tacto.kt` usa las primitivas hápticas de Android; si el móvil no las tiene, efectos predefinidos; si tampoco, pulsos cortos.
-- El sonido se sintetiza al momento (ruido filtrado más un golpe grave). No hay archivos de audio.
+- El sonido se sintetiza al abrir la app (ruido filtrado más un golpe grave) en `Sonido.kt`. No hay grabaciones.
 
 ## Límites
 - Con lector de pantalla o teclado, la palanca se activa como un botón. En Objetivo se puede volver al botón normal o quitar el sonido.

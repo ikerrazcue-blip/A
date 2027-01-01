@@ -55,7 +55,7 @@ Pasta seca|pasta seca;pasta cruda;macarron crudo;espagueti crudo;pasta en seco|P
 Quinoa cocida|quinoa;quinoa cocida|Quinoa, cooked|150|taza:185|quinoa
 Quinoa cruda|quinoa cruda;quinoa seca|Quinoa, uncooked|70||quinoa
 Cuscús cocido|cuscus;couscous|Couscous, cooked|150|taza:157|
-Copos de avena|avena;copo de avena;harina de avena;porridge|Cereals, oats, regular and quick, not fortified, dry|40|cucharada:8,taza:80,puñado:25|
+Copos de avena|avena;copo de avena;harina de avena|Cereals, oats, regular and quick, not fortified, dry|40|cucharada:8,taza:80,puñado:25|
 Cereales de maíz|cereal;corn flakes;copo de maiz|Cereals ready-to-eat, RALSTON Corn Flakes|30|bol:40,taza:30,puñado:15|
 Granola casera|granola;muesli|Cereals ready-to-eat, granola, homemade|45|cucharada:10,puñado:30|
 Tortitas de arroz|tortita de arroz;tortita de maiz;tortita|Snacks, rice cakes, brown rice, plain, unsalted|8||
@@ -65,7 +65,7 @@ Pan integral|pan integral;pan de molde integral;tostada integral|Bread, whole-wh
 Pan de centeno|pan de centeno|Bread, rye|32|rebanada:32|pan
 Tostada de pan|tostada;pan tostado|Bread, french or vienna, toasted|30|rebanada:30|pan
 Pan de pita|pan de pita;pita|Bread, pita, white|60||pan
-Tortilla de trigo|tortilla de trigo;wrap;fajita|Tortillas, ready-to-bake or -fry, flour, refrigerated|45||
+Tortilla de trigo|tortilla de trigo;wrap|Tortillas, ready-to-bake or -fry, flour, refrigerated|45||
 Tortilla de maíz|tortilla de maiz|Tortillas, ready-to-bake or -fry, corn|26||
 Harina de trigo|harina;harina de trigo|Wheat flour, white, all-purpose|30|cucharada:8,taza:125|
 Patata cocida|patata;papa;patata cocida;patata hervida|Potatoes, boiled, cooked without skin, flesh, without salt|150||patata
@@ -150,7 +150,7 @@ Coco|coco|Nuts, coconut meat, raw|40||
 Plátano macho crudo|platano macho|Plantains, yellow, raw|180||
 Tomate|tomate|Tomatoes, red, ripe, raw|120|rodaja:20|
 Tomates cherry|tomate cherry;cherry|Tomatoes, red, ripe, raw|15|puñado:80|
-Lechuga|lechuga;ensalada;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8|
+Lechuga|lechuga;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8|
 Cebolla|cebolla|Onions, raw|110||
 Pimentón|pimenton;pimenton dulce;pimenton picante|Spices, paprika|2||
 Pan rallado|pan rallado|Bread, crumbs, dry, grated, plain|20||pan
@@ -192,7 +192,7 @@ Chocolate negro 70-85 %|chocolate negro;chocolate|Chocolate, dark, 70-85% cacao 
 Chocolate con leche|chocolate con leche|Candies, milk chocolate|10|onza:10,tableta:100|chocolate
 Cacao puro en polvo|cacao;cacao puro|Cocoa, dry powder, unsweetened|5|cucharada:5|chocolate
 Crema de avellanas y cacao|nutella;nocilla;crema de cacao|Chocolate-flavored hazelnut spread|15|cucharada:19|chocolate
-Galletas de mantequilla|galleta|Cookies, butter|7||
+Galletas de mantequilla||Cookies, butter|7||
 Galletas con chocolate|galleta de chocolate|Cookies, chocolate chip, higher fat|12||
 Cruasán|croissant;cruasan|Croissants, butter|57||
 Dónut glaseado|donut;donut glaseado|Doughnuts, yeast-leavened, glazed|60||
@@ -211,7 +211,7 @@ Hamburguesa con pan|hamburguesa|McDONALD'S, Hamburger|105||hamburguesa
 Hamburguesa con queso|hamburguesa con queso;cheeseburger|McDONALD'S, Cheeseburger|119||hamburguesa
 Lasaña de carne|lasaña|Restaurant, Italian, lasagna with meat|300|plato:300|
 Empanadilla de carne|empanadilla;empanada|Restaurant, Latino, empanadas, beef, prepared|90||
-Proteína whey en polvo|proteina;whey;proteina en polvo;batido de proteina;proteina whey|Beverages, Protein powder whey based|30|cacito:30,scoop:30,cucharada:10|
+Proteína whey en polvo|proteina;whey;proteina en polvo;proteina whey|Beverages, Protein powder whey based|30|cacito:30,scoop:30,cucharada:10|
 Café solo|cafe;cafe solo;espresso;cafe americano|Beverages, coffee, brewed, espresso, restaurant-prepared|30|taza:150,vaso:150|
 Té|te;te verde;infusion;manzanilla|Beverages, tea, black, brewed, prepared with tap water|240||
 Zumo de naranja|zumo de naranja;zumo;jugo de naranja|Orange juice, raw|200||
@@ -222,3 +222,28 @@ Vino tinto|vino;vino tinto|Alcoholic beverage, wine, table, red|150|copa:150|
 Vino blanco|vino blanco|Alcoholic beverage, wine, table, white|150|copa:150|
 Cerveza|cerveza;caña|Alcoholic beverage, beer, all|330|lata:330,caña:200,tercio:330,botellin:200|
 Ron, vodka o ginebra|ron;vodka;ginebra|Alcoholic beverage, distilled, rum, 80 proof|50|copa:50,chupito:40|
+Galleta maría|galleta maria;galleta tostada;galleta|Cookies, Marie biscuit|6|unidad:6|galleta
+Galletas saladas|galleta salada;cracker;colin|Crackers, standard snack-type|4|unidad:4|galleta
+Pizza de carne y verduras|pizza barbacoa;pizza de carne;pizza cuatro estaciones;pizza de jamon|Fast Food, Pizza Chain, 14" pizza, meat and vegetable topping, regular crust|130|trozo:130,porcion:130,unidad:900|pizza
+Whopper|whopper;hamburguesa del burger king|BURGER KING, WHOPPER, no cheese|290||hamburguesa
+Big Mac|big mac;bigmac|McDONALD'S, BIG MAC|215||hamburguesa
+Patatas fritas de hamburguesería|patata mediana;patata del mcdonald;patata del burger;patata de hamburgueseria|McDONALD'S, french fries|115||patata
+Almejas cocidas|almeja;berberecho;chirla|Mollusks, clam, mixed species, cooked, moist heat|80|lata:60|marisco
+Calamares fritos|calamar frito;calamar a la romana;calamar rebozado;rabas|Mollusks, squid, mixed species, cooked, fried|150|plato:150,racion:150|marisco
+Costillas de cerdo asadas|costilla;costilla de cerdo;costilla asada|Pork, fresh, backribs, cooked, roasted|200||cerdo
+Salsa barbacoa|salsa barbacoa|Sauce, barbecue|17|cucharada:17|
+Cerveza suave|cerveza light;cerveza suave;clara con limon|Alcoholic beverage, beer, light|330|lata:330,caña:200,vaso:200,tercio:330|cerveza
+Tónica|tonica;agua tonica|Beverages, carbonated, tonic water|200|lata:330|
+Sidra|sidra|Beverages, AMBER, hard cider|200|vaso:120|
+Turrón|turron;nougat|Candies, nougat, with almonds|30||
+Manteca de cerdo|manteca;manteca de cerdo|Lard|13|cucharada:13|
+Sésamo|sesamo;semilla de sesamo|Seeds, sesame seeds, whole, dried|9|cucharada:9|
+Castañas asadas|castaña;castaña asada|Nuts, chestnuts, european, roasted|8|unidad:8,puñado:60|
+Apio|apio|Celery, raw|40||
+Chucrut|chucrut|Sauerkraut, canned, solids and liquids|70||
+Aceitunas negras|aceituna negra|Olives, ripe, canned (small-extra large)|3|puñado:30|aceituna
+Fideos de huevo cocidos|fideo chino;noodle;ramen|Noodles, egg, cooked|200|plato:250|pasta
+Croquetas de pescado|nugget de salmon|Salmon nuggets, breaded, frozen, heated|30||
+Sopa de pollo con fideos|sopa;sopa de fideo;sopa de pollo;caldo|Soup, chicken noodle, canned, prepared with equal volume water|250|plato:250,bol:250,taza:240|
+Crema de verduras|sopa de verdura;crema de verdura;pure de verdura|Soup, vegetable soup, condensed, low sodium, prepared with equal volume water|250|plato:250,bol:250,taza:240|
+Cacao con leche|cola cao;colacao;nesquik;leche con cacao;leche con cola cao;chocolate a la taza|Milk, chocolate, lowfat, with added vitamin A and vitamin D|200|vaso:200,taza:200|

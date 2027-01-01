@@ -4,33 +4,67 @@ import android.app.ActivityManager
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.google.ai.edge.litertlm.*
-import org.json.JSONObject
+import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import java.util.concurrent.Executors
+import kotlin.coroutines.resume
 
-/** Modelo de lenguaje dentro del móvil. Un solo hilo: descarga, carga y preguntas van en orden. */
-class Ia(private val c: Context, private val avisar: (String, JSONObject) -> Unit) {
+enum class EstadoIa { MIRANDO, FALTA, BAJANDO, COMPROBANDO, LISTA }
+
+/** Quien entiende lo que escribes. Separado del motor para poder probar la app sin descargar el modelo. */
+interface Cerebro {
+    val estado: EstadoIa
+    val pct: Int
+    val error: String?
+    val pocaMemoria: Boolean
+    fun descargar(); fun cancelar(); fun borrar(); fun importar(u: Uri)
+    /** Deja las instrucciones cargadas para que la primera respuesta sea rápida. */
+    fun preparar()
+    fun soltar(); fun cerrar()
+    suspend fun leer(texto: String, comida: Int): String?
+    suspend fun dividir(plato: String): String?
+}
+
+/** Instrucciones y ejemplos, guardados en assets con el mismo formato que usan las pruebas del modelo. */
+class Encargo(t: String) {
+    val sistema: String; val turnos: List<Pair<String, String>>
+    init { val (s, e) = t.split("\n==\n"); sistema = s.trim(); turnos = e.trim().split("\n--\n").map { val (u, m) = it.split("\n>>\n"); u.trim() to m.trim() } }
+}
+
+class Ia(private val c: Context) : Cerebro {
+    override var estado by mutableStateOf(EstadoIa.MIRANDO); private set
+    override var pct by mutableStateOf(0); private set
+    override var error by mutableStateOf<String?>(null); private set
+    override val pocaMemoria = ActivityManager.MemoryInfo().also { c.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem < 5_500_000_000
+
     private val cola = Executors.newSingleThreadExecutor()
     private val dm = c.getSystemService(DownloadManager::class.java)
     private val nota = c.getSharedPreferences("ia", Context.MODE_PRIVATE)
     private val carpeta = c.getExternalFilesDir("ia") ?: File(c.filesDir, "ia").apply { mkdirs() }
     private val modelo = File(carpeta, "modelo.litertlm")
     private val parte = File(carpeta, "modelo.parte")
-    private val ram = ActivityManager.MemoryInfo().also { c.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 1_000_000
+    private val encLeer = Encargo(c.assets.open("ia_leer.txt").bufferedReader().readText())
+    private val encDividir = Encargo(c.assets.open("ia_dividir.txt").bufferedReader().readText())
     private var motor: Engine? = null
+    private var lista: Conversation? = null
+    @Volatile private var enUso: Conversation? = null
     @Volatile private var vivo = true
 
-    private fun estado(e: String, pct: Int = 0, error: String? = null) = avisar("ia", JSONObject().put("estado", e).put("pct", pct).put("mb", MODELO_MB).put("ram", ram).apply { if (error != null) put("error", error) })
-    fun avisarEstado() = tarea { if (modelo.exists()) estado("lista") else if (nota.contains("id")) seguir(nota.getLong("id", -1)) else estado("falta") }
-    private fun tarea(f: () -> Unit) { if (vivo) cola.execute { try { f() } catch (t: Throwable) { estado(if (modelo.exists()) "lista" else "falta", error = "Algo ha fallado con la IA: ${t.message}") } } }
+    init { tarea { if (modelo.exists()) poner(EstadoIa.LISTA) else if (nota.contains("id")) seguir(nota.getLong("id", -1)) else poner(EstadoIa.FALTA) } }
 
-    fun descargar() = tarea {
+    private fun poner(e: EstadoIa, p: Int = 0, err: String? = null) { pct = p; error = err; estado = e }
+    private fun tarea(f: () -> Unit) { if (vivo) cola.execute { try { f() } catch (t: Throwable) { poner(if (modelo.exists()) EstadoIa.LISTA else EstadoIa.FALTA, err = "Algo ha fallado con la IA: ${t.message}") } } }
+
+    override fun descargar() = tarea {
         if (modelo.exists() || nota.contains("id")) return@tarea
-        if (carpeta.usableSpace < (MODELO_MB + 300L) * 1_000_000) return@tarea estado("falta", error = "No hay espacio: hacen falta ${MODELO_MB + 300} MB libres.")
+        if (carpeta.usableSpace < (MODELO_MB + 300L) * 1_000_000) return@tarea poner(EstadoIa.FALTA, err = "No hay espacio: hacen falta 2,8 GB libres.")
         parte.delete()
-        val id = dm.enqueue(DownloadManager.Request(Uri.parse(MODELO_URL)).setTitle("IA de Gramo")
-            .setAllowedOverMetered(false).setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE).setDestinationUri(Uri.fromFile(parte)))
+        val id = dm.enqueue(DownloadManager.Request(Uri.parse(MODELO_URL)).setTitle("IA de Gramo").setAllowedOverMetered(false)
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE).setDestinationUri(Uri.fromFile(parte)))
         nota.edit().putLong("id", id).apply()
         seguir(id)
     }
@@ -44,57 +78,62 @@ class Ia(private val c: Context, private val avisar: (String, JSONObject) -> Uni
                     it.getLong(it.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)))
             }
             when (est) {
-                -1 -> { nota.edit().remove("id").apply(); parte.delete(); return estado("falta") }
-                DownloadManager.STATUS_FAILED -> { dm.remove(id); nota.edit().remove("id").apply(); parte.delete(); return estado("falta", error = "La descarga ha fallado. Prueba otra vez con wifi.") }
+                -1 -> { olvidar(); return poner(EstadoIa.FALTA) }
+                DownloadManager.STATUS_FAILED -> { dm.remove(id); olvidar(); return poner(EstadoIa.FALTA, err = "La descarga ha fallado. Prueba otra vez con wifi.") }
                 DownloadManager.STATUS_SUCCESSFUL -> {
-                    nota.edit().remove("id").apply()
-                    estado("copiando")
-                    if (huella(parte) != MODELO_SHA256) { parte.delete(); return estado("falta", error = "El archivo ha llegado dañado. Vuelve a descargarlo.") }
-                    check(parte.renameTo(modelo))
-                    return estado("lista")
+                    poner(EstadoIa.COMPROBANDO)
+                    if (huella(parte) != MODELO_SHA256) { olvidar(); return poner(EstadoIa.FALTA, err = "El archivo ha llegado dañado. Vuelve a descargarlo.") }
+                    check(parte.renameTo(modelo)); olvidar()
+                    return poner(EstadoIa.LISTA)
                 }
-                else -> estado("bajando", if (total > 0) (hecho * 100 / total).toInt() else 0)
+                else -> poner(EstadoIa.BAJANDO, if (total > 0) (hecho * 100 / total).toInt() else 0)
             }
             Thread.sleep(700)
         }
     }
+    private fun olvidar() { nota.edit().remove("id").apply(); parte.delete() }
 
     /** Fuera de la cola, porque la cola está ocupada siguiendo la descarga. */
-    fun cancelar() { nota.getLong("id", -1).takeIf { it >= 0 }?.let { dm.remove(it) } }
+    override fun cancelar() { nota.getLong("id", -1).takeIf { it >= 0 }?.let { dm.remove(it) } }
 
-    fun importar(u: Uri) = tarea {
-        estado("copiando")
+    override fun importar(u: Uri) = tarea {
+        poner(EstadoIa.COMPROBANDO)
         val t = File(carpeta, "importado.parte")
-        c.contentResolver.openInputStream(u)!!.use { e -> t.outputStream().use { e.copyTo(it, 1 shl 20) } }
-        val marca = t.inputStream().use { i -> ByteArray(8).also { i.read(it) }.decodeToString() }
-        if (marca != "LITERTLM") { t.delete(); return@tarea estado(if (modelo.exists()) "lista" else "falta", error = "Ese archivo no es un modelo .litertlm.") }
-        motor?.close(); motor = null; modelo.delete()
-        check(t.renameTo(modelo)); estado("lista")
+        try { c.contentResolver.openInputStream(u)!!.use { e -> t.outputStream().use { e.copyTo(it, 1 shl 20) } }
+            if (huella(t) != MODELO_SHA256) return@tarea poner(if (modelo.exists()) EstadoIa.LISTA else EstadoIa.FALTA, err = "Ese archivo no es la IA de Gramo (gemma-4-E2B-it.litertlm).")
+            apagar(); modelo.delete(); check(t.renameTo(modelo)); poner(EstadoIa.LISTA)
+        } finally { t.delete() }
     }
 
-    fun borrar() = tarea { motor?.close(); motor = null; modelo.delete(); estado("falta") }
+    override fun borrar() = tarea { apagar(); modelo.delete(); poner(EstadoIa.FALTA) }
 
-    fun preguntar(id: String, encargo: String) {
-        if (!vivo) return
+    private fun encendido() = motor ?: Engine(EngineConfig(modelPath = modelo.path, backend = Backend.CPU(), cacheDir = c.cacheDir.path)).also { it.initialize(); motor = it }
+    private fun charla(e: Encargo) = encendido().createConversation(ConversationConfig(
+        systemInstruction = Contents.of(e.sistema), initialMessages = e.turnos.flatMap { listOf(Message.user(it.first), Message.model(it.second)) },
+        prefillPrefaceOnInit = true, maxOutputToken = 260, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1)))
+    private fun apagar() { lista?.close(); lista = null; motor?.close(); motor = null }
+
+    override fun preparar() { if (estado == EstadoIa.LISTA) tarea { if (lista == null) lista = charla(encLeer) } }
+
+    private suspend fun pedir(e: Encargo, texto: String): String? = suspendCancellableCoroutine { k ->
+        if (!vivo) { k.resume(null); return@suspendCancellableCoroutine }
+        k.invokeOnCancellation { runCatching { enUso?.cancelProcess() } }
         cola.execute {
-            val r = JSONObject().put("id", id)
-            try {
-                val m = motor ?: Engine(EngineConfig(modelPath = modelo.path, backend = Backend.CPU(), cacheDir = c.cacheDir.path)).also { it.initialize(); motor = it }
-                val e = JSONObject(encargo)
-                val ej = e.getJSONArray("ejemplos")
-                val turnos = (0 until ej.length()).flatMap { n -> ej.getJSONArray(n).let { listOf(Message.user(it.getString(0)), Message.model(it.getString(1))) } }
-                val como = ConversationConfig(systemInstruction = Contents.of(e.getString("sistema")), initialMessages = turnos,
-                    maxOutputToken = 90, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.1))
-                m.createConversation(como).use { r.put("texto", it.sendMessage(e.getString("plato")).toString()) }
-            } catch (t: Throwable) { r.put("error", t.message ?: "fallo") }
-            avisar("respuesta", r)
+            if (!k.isActive) return@execute
+            val r = try {
+                val cv = (if (e === encLeer) lista else null) ?: run { lista?.close(); charla(e) }
+                lista = null; enUso = cv
+                try { cv.sendMessage(texto).toString() } finally { enUso = null; cv.close() }
+            } catch (t: Throwable) { lista = null; null }
+            if (k.isActive) k.resume(r)
         }
     }
+    override suspend fun leer(texto: String, comida: Int) = pedir(encLeer, "[${COMIDAS[comida].lowercase()}] " + texto.trim().replace(Regex("\\s*\\n\\s*"), ", ").take(600))
+    override suspend fun dividir(plato: String) = pedir(encDividir, plato.take(80))
 
-    /** Libera la memoria del modelo al salir de la app; se vuelve a cargar con la siguiente pregunta. */
-    fun soltar() { if (vivo) cola.execute { motor?.close(); motor = null } }
-
-    fun cerrar() { vivo = false; cola.execute { motor?.close(); motor = null }; cola.shutdown() }
+    /** Libera la memoria al salir de la app; se vuelve a cargar al entrar en Anotar. */
+    override fun soltar() { if (vivo) cola.execute { runCatching { apagar() } } }
+    override fun cerrar() { vivo = false; cola.execute { runCatching { apagar() } }; cola.shutdown() }
 
     private fun huella(f: File): String {
         val d = java.security.MessageDigest.getInstance("SHA-256"); val b = ByteArray(1 shl 20)
