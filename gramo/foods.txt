@@ -15,7 +15,7 @@ Fiambre de pavo|pavo en loncha;fiambre de pavo;jamon de pavo;loncha de pavo;pavo
 Ternera picada 10 % grasa, cruda|carne picada;ternera picada;carne picada de ternera|Beef, ground, 90% lean meat / 10% fat, raw|125||ternera
 Filete de ternera a la plancha|ternera;filete de ternera;filete;bistec;carne de ternera;carne|Beef, top sirloin, steak, cooked, broiled|150|filete:150|ternera
 Hamburguesa de vacuno (solo carne)|hamburguesa de ternera;hamburguesa de vacuno;carne de hamburguesa|Beef, ground, 80% lean meat / 20% fat, patty, cooked|100||ternera
-Solomillo de cerdo cocinado|cerdo;solomillo de cerdo;lomo;lomo de cerdo;filete de cerdo|Pork, fresh, loin, tenderloin, cooked|120|filete:100,loncha:15|cerdo
+Solomillo de cerdo cocinado|cerdo;solomillo de cerdo;lomo;lomo de cerdo;filete de cerdo;carne de cerdo|Pork, fresh, loin, tenderloin, cooked|120|filete:100,loncha:15|cerdo
 Beicon cocinado|beicon;bacon;panceta|Pork, cured, bacon, cooked, baked|10|loncha:10,tira:10|cerdo
 Jamón cocido|jamon york;jamon de york;jamon cocido;jamon dulce|Ham, sliced, regular (approximately 11% fat)|25|loncha:25|cerdo
 Chorizo fresco|chorizo|Sausage, pork, chorizo, link or ground, raw|60|rodaja:6,loncha:6|cerdo
@@ -25,10 +25,11 @@ Salchicha tipo frankfurt|salchicha;frankfurt|Frankfurter, pork|50||cerdo
 Morcilla|morcilla|Blood sausage|60|rodaja:15|cerdo
 Conejo guisado|conejo|Game meat, rabbit, domesticated, cooked, stewed|150||
 Pierna de cordero asada|cordero;pierna de cordero|Lamb, leg, sirloin half, cooked, roasted|150||
-Salmón cocinado|salmon;salmon a la plancha|Fish, salmon, Atlantic, farmed, cooked|150|filete:150,lomo:150|salmon
+Salmón cocinado|salmon;lomo de salmon;salmon a la plancha|Fish, salmon, Atlantic, farmed, cooked|150|filete:150,lomo:150|salmon
 Salmón crudo|salmon crudo;salmon fresco|Fish, salmon, Atlantic, farmed, raw|150|filete:150,lomo:150|salmon
 Atún en agua, lata|atun al natural;atun en agua;atun natural;lata de atun al natural|Fish, tuna, light, canned in water, without salt|56|lata:56|atun
 Atún en aceite escurrido|atun;atun en aceite;lata de atun|Fish, tuna, light, canned in oil, drained solids|52|lata:52|atun
+Bonito listado cocinado|bonito;bonito del norte|Fish, tuna, skipjack, fresh, cooked|130|filete:130,lomo:130|atun
 Atún fresco crudo|atun fresco;atun rojo|Fish, tuna, fresh, yellowfin, raw|150||atun
 Bacalao crudo|bacalao|Fish, cod, Atlantic, raw|150|filete:150,lomo:150|
 Merluza (merlán) cocinada|merluza;pescadilla;pescado blanco;pescado|Fish, whiting, mixed species, cooked, dry heat|150|filete:120,lomo:130|
@@ -58,7 +59,7 @@ Copos de avena|avena;copo de avena;harina de avena;porridge|Cereals, oats, regul
 Cereales de maíz|cereal;corn flakes;copo de maiz|Cereals ready-to-eat, RALSTON Corn Flakes|30|bol:40,taza:30,puñado:15|
 Granola casera|granola;muesli|Cereals ready-to-eat, granola, homemade|45|cucharada:10,puñado:30|
 Tortitas de arroz|tortita de arroz;tortita de maiz;tortita|Snacks, rice cakes, brown rice, plain, unsalted|8||
-Pan blanco de barra|pan;pan blanco;barra de pan;pan de barra;baguette|Bread, french or vienna|60|rebanada:30,trozo:40,barra:250|pan
+Pan blanco de barra|pan;pan blanco;pan duro;barra de pan;pan de barra;baguette|Bread, french or vienna|60|rebanada:30,trozo:40,barra:250|pan
 Pan de molde blanco|pan de molde;pan de sandwich|Bread, white|28|rebanada:28|pan
 Pan integral|pan integral;pan de molde integral;tostada integral|Bread, whole-wheat|32|rebanada:32|pan
 Pan de centeno|pan de centeno|Bread, rye|32|rebanada:32|pan
@@ -76,7 +77,7 @@ Boniato cocido|boniato;batata;camote|Sweet potato, cooked, boiled, without skin|
 Lentejas cocidas|lenteja;lenteja cocida|Lentils, mature seeds, cooked, boiled, without salt|200|plato:250,bote:240,taza:198|lenteja
 Lentejas secas|lenteja seca;lenteja cruda|Lentils, raw|70||lenteja
 Garbanzos cocidos|garbanzo;garbanzo cocido|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled|200|plato:250,bote:240,taza:164|
-Alubias blancas cocidas|alubia;judia blanca;faba|Beans, white, mature seeds, cooked, boiled|200|plato:250,bote:240|
+Alubias blancas cocidas|alubia;judia blanca;faba;fabes|Beans, white, mature seeds, cooked, boiled|200|plato:250,bote:240|
 Alubias negras cocidas|alubia negra;frijol;frijol negro;judia negra|Beans, black, mature seeds, cooked, boiled|150|plato:250|
 Guisantes cocidos|guisante|Peas, green, cooked, boiled, drained|80|plato:200|
 Maíz dulce en lata|maiz;maiz dulce|Corn, sweet, yellow, canned, drained solids|60|lata:140|
@@ -151,6 +152,8 @@ Tomate|tomate|Tomatoes, red, ripe, raw|120|rodaja:20|
 Tomates cherry|tomate cherry;cherry|Tomatoes, red, ripe, raw|15|puñado:80|
 Lechuga|lechuga;ensalada;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8|
 Cebolla|cebolla|Onions, raw|110||
+Pimentón|pimenton;pimenton dulce;pimenton picante|Spices, paprika|2||
+Pan rallado|pan rallado|Bread, crumbs, dry, grated, plain|20||pan
 Ajo|ajo;diente de ajo|Garlic, raw|3||
 Zanahoria|zanahoria|Carrots, raw|70||
 Pepino|pepino|Cucumber, with peel, raw|200||
