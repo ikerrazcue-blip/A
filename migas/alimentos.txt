@@ -1,0 +1,210 @@
+# Nombre | alias separados por ; | fila USDA exacta (o =receta) | gramos por unidad | unidades propias (nombre=g,...)
+Huevo | huevo; huevo crudo | Egg, whole, raw, fresh | 55 |
+Huevo cocido | huevo cocido; huevo duro; huevo hervido | Egg, whole, cooked, hard-boiled | 50 |
+Huevo frito | huevo frito; huevo plancha | Egg, whole, cooked, fried | 50 |
+Huevos revueltos | huevo revuelto; revuelto huevo; revuelto | Egg, whole, cooked, scrambled | 55 |
+Tortilla francesa | tortilla francesa; tortilla; omelette | Egg, whole, cooked, omelet | 110 |
+Clara de huevo | clara; clara huevo | Egg, white, raw, fresh | 33 |
+Yema de huevo | yema; yema huevo | Egg, yolk, raw, fresh | 17 |
+Pechuga de pollo cocinada | pollo; pechuga; pechuga pollo; pollo plancha; filete pollo | Chicken, breast, meat only, cooked, roasted | 150 | filete=120
+Pechuga de pollo cruda | pollo crudo; pechuga cruda; pechuga pollo cruda | Chicken, breast, meat and skin, raw | 170 | filete=130
+Muslo de pollo | muslo; muslo pollo; contramuslo; contramuslo pollo | Chicken, thigh, meat only, cooked, stewed | 90 |
+Nuggets de pollo | nugget; nugget pollo | Chicken, nuggets, white meat, precooked, frozen | 17 |
+Pechuga de pavo | pavo; pechuga pavo; filete pavo | Turkey, whole, breast, meat only, cooked | 130 | loncha=20
+Fiambre de pavo | fiambre pavo; pavo lonchas; pavo fiambre | Turkey breast, sliced, prepackaged | 20 | loncha=20
+Carne picada de ternera | carne picada; ternera picada; picada | Beef, ground, 90% lean meat / 10% fat, raw | 125 |
+Filete de ternera | ternera; filete ternera; filete; bistec; carne; solomillo ternera | Beef, top sirloin, steak, cooked, broiled | 150 | filete=150
+Lomo de cerdo | lomo; lomo cerdo; cerdo; solomillo cerdo; solomillo | Pork, fresh, loin, tenderloin, cooked | 120 | filete=80,loncha=15
+Bacon | bacon; beicon; panceta | Pork, cured, bacon, cooked, broiled | 10 | loncha=10
+Jamón cocido | jamon york; jamon cocido; jamon dulce; york | Ham, sliced, regular (approximately 11% fat) | 20 | loncha=20
+Chorizo | chorizo | Sausage, pork, chorizo, link or ground, raw | 40 | loncha=6
+Salami | salami; salchichon | Salami, Italian, pork | 20 | loncha=6
+Mortadela | mortadela | Mortadella, beef, pork | 20 | loncha=20
+Salchicha | salchicha; salchicha frankfurt; frankfurt | Frankfurter, meat | 45 |
+Morcilla | morcilla | Blood sausage | 50 |
+Cordero | cordero; pierna cordero | Lamb, leg, shank half, cooked, roasted | 150 |
+Conejo | conejo | Game meat, rabbit, domesticated, cooked, roasted | 150 |
+Salmón | salmon; salmon plancha; lomo salmon | Fish, salmon, Atlantic, farmed, cooked | 150 | filete=150
+Salmón ahumado | salmon ahumado | Fish, salmon, chinook, smoked | 50 | loncha=20
+Atún en aceite | atun; atun aceite; atun lata; bonito | Fish, tuna, light, canned in oil, drained solids | 56 | lata=56
+Atún al natural | atun natural; atun agua | Fish, tuna, light, canned in water, without salt | 56 | lata=56
+Atún fresco | atun fresco; atun plancha; atun rojo | Fish, tuna, fresh, bluefin, raw | 150 | filete=150
+Bacalao | bacalao | Fish, cod, Atlantic, raw | 150 | filete=150
+Merluza | merluza; pescadilla; pescado; pescado blanco | Fish, whiting, mixed species, cooked, dry heat | 150 | filete=130
+Lubina | lubina; dorada | Fish, sea bass, mixed species, cooked, dry heat | 150 |
+Lenguado | lenguado | Fish, flatfish (flounder and sole species), cooked, dry heat | 130 |
+Pez espada | pez espada; emperador | Fish, swordfish, cooked, dry heat | 150 |
+Sardinas en aceite | sardina; sardina lata | Fish, sardine, Atlantic, canned in oil, drained solids with bone | 20 | lata=85
+Anchoas | anchoa | Fish, anchovy, european, canned in oil, drained solids | 4 | lata=30
+Trucha | trucha | Fish, trout, rainbow, farmed, raw | 150 |
+Gambas | gamba; langostino; camaron | Crustaceans, shrimp, cooked | 10 |
+Calamares | calamar; sepia | Mollusks, squid, mixed species, raw | 120 |
+Calamares fritos | calamar frito; calamar romana | Mollusks, squid, mixed species, cooked, fried | 120 |
+Pulpo | pulpo | Mollusks, octopus, common, cooked, moist heat | 120 |
+Mejillones | mejillon | Mollusks, mussel, blue, cooked, moist heat | 8 | lata=70
+Surimi | surimi; palito cangrejo; palito mar | Crustaceans, crab, alaska king, imitation, made from surimi | 16 |
+Leche entera | leche; leche entera | Milk, whole, 3.25% milkfat, with added vitamin D | 200 |
+Leche semidesnatada | leche semidesnatada; leche semi; semidesnatada | Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D | 200 |
+Leche desnatada | leche desnatada; desnatada | Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim) | 200 |
+Bebida de soja | leche soja; bebida soja | SILK Plain, soymilk | 200 |
+Bebida de almendra | leche almendra; bebida almendra | Beverages, almond milk, unsweetened, shelf stable | 200 |
+Yogur natural | yogur; yogurt; yogur natural; yogurt natural | Yogurt, plain, whole milk | 125 |
+Yogur desnatado | yogur desnatado; yogurt desnatado; yogur 0 | Yogurt, plain, skim milk | 125 |
+Yogur griego | yogur griego; yogurt griego | Yogurt, Greek, plain, whole milk | 125 |
+Yogur griego desnatado | yogur griego desnatado; yogur griego 0; skyr; queso fresco batido; queso batido | Yogurt, Greek, plain, nonfat | 150 |
+Kéfir | kefir | Kefir, lowfat, plain, LIFEWAY | 200 |
+Queso curado | queso; queso curado; queso semicurado; queso manchego; manchego | Cheese, cheddar | 30 | loncha=20
+Queso gouda | queso loncha; gouda; queso tierno; edam | Cheese, gouda | 20 | loncha=20
+Mozzarella | mozzarella; mozarela; mozarella; queso mozzarella | Cheese, mozzarella, whole milk | 125 | bola=125
+Parmesano | parmesano; queso parmesano; queso rallado | Cheese, parmesan, grated | 10 |
+Requesón | requeson; ricotta | Cheese, ricotta, whole milk | 60 |
+Queso cottage | cottage; queso cottage | Cheese, cottage, lowfat, 2% milkfat | 100 |
+Queso de cabra | queso cabra; rulo cabra | Cheese, goat, soft type | 30 |
+Queso feta | feta; queso feta | Cheese, feta | 40 |
+Queso brie | brie; queso brie | Cheese, brie | 30 |
+Queso crema | queso crema; queso untar | Cheese, cream | 20 |
+Aceite de oliva | aceite; aceite oliva; aove; aceite oliva virgen extra | Oil, olive, salad or cooking | 10 | cucharada=10,cucharadita=4.5,chorro=8
+Aceite de girasol | aceite girasol | Oil, sunflower, linoleic, (approx. 65%) | 10 | cucharada=10,cucharadita=4.5,chorro=8
+Mantequilla | mantequilla | Butter, salted | 10 |
+Margarina | margarina | Margarine, 80% fat, stick | 10 |
+Arroz blanco cocido | arroz; arroz blanco; arroz cocido; arroz blanco cocido | Rice, white, long-grain, cooked | 180 | plato=200
+Arroz blanco crudo | arroz crudo; arroz seco; arroz blanco crudo; arroz en crudo | Rice, white, long-grain, raw | 75 |
+Arroz integral cocido | arroz integral; arroz integral cocido | Rice, brown, long-grain, cooked | 180 | plato=200
+Pasta cocida | pasta; macarron; espagueti; spaghetti; pasta cocida; fideo; tallarin | Pasta, cooked, without added salt | 200 | plato=220
+Pasta seca | pasta seca; pasta cruda; pasta en crudo; macarron crudo; espagueti crudo | Pasta, dry, unenriched | 80 |
+Pasta integral cocida | pasta integral; macarron integral; espagueti integral | Pasta, whole-wheat, cooked | 200 | plato=220
+Cuscús cocido | cuscus; cous cous; couscous | Couscous, cooked | 150 |
+Quinoa cocida | quinoa; quinoa cocida | Quinoa, cooked | 150 |
+Avena | avena; copo avena | Cereals, oats, regular and quick, not fortified, dry | 40 | cucharada=8,taza=80
+Cereales de maíz | cereal; corn flakes; copo maiz | Cereals ready-to-eat, RALSTON Corn Flakes | 30 | taza=28
+Granola | granola; muesli | Cereals ready-to-eat, granola, homemade | 45 |
+Pan blanco | pan; pan blanco; barra pan; baguette; pan barra; bocadillo; tostada; tostada pan | Bread, french or vienna | 40 | rebanada=30,barra=250
+Pan integral | pan integral; tostada integral; tostada pan integral | Bread, whole-wheat | 35 | rebanada=35
+Pan de molde | pan molde; sandwich; rebanada molde | Bread, white | 28 | rebanada=28
+Pan de centeno | pan centeno; tostada centeno | Bread, rye | 32 | rebanada=32
+Pan de pita | pita; pan pita | Bread, pita, white | 60 |
+Tortilla de trigo | tortilla trigo; wrap; fajita | Tortillas, ready-to-bake or -fry, flour, refrigerated | 45 |
+Tortilla de maíz | tortilla maiz | Tortillas, ready-to-bake or -fry, corn | 25 |
+Tortitas de arroz | tortita arroz | Snacks, rice cakes, brown rice, plain, unsalted | 8 |
+Harina de trigo | harina; harina trigo | Wheat flour, white, all-purpose | 30 |
+Patata cocida | patata; patata cocida; papa; papa cocida; patata hervida | Potatoes, boiled, cooked without skin, flesh, without salt | 150 |
+Patata asada | patata asada; patata horno; papa asada | Potatoes, baked, flesh, without salt | 150 |
+Patatas fritas | patata frita; papa frita | McDONALD'S, french fries | 120 |
+Patatas chips | patata chip; patata bolsa; chip | Snacks, potato chips, plain, salted | 30 | bolsa=45
+Puré de patata | pure; pure patata | Potatoes, mashed, home-prepared, whole milk added | 200 |
+Boniato | boniato; batata; camote | Sweet potato, cooked, boiled, without skin | 150 |
+Yuca | yuca; mandioca | Cassava, raw | 150 |
+Lentejas cocidas | lenteja; lenteja cocida | Lentils, mature seeds, cooked, boiled, without salt | 200 | plato=250,bote=400
+Garbanzos cocidos | garbanzo; garbanzo cocido | Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled | 180 | plato=250,bote=400
+Alubias cocidas | alubia; judia blanca; habichuela | Beans, white, mature seeds, cooked, boiled | 180 | plato=250,bote=400
+Frijoles negros | frijol; frijol negro; alubia negra | Beans, black, mature seeds, cooked, boiled | 180 | plato=250
+Guisantes | guisante; arveja | Peas, green, cooked, boiled, drained | 80 |
+Edamame | edamame | Edamame, frozen, prepared | 80 |
+Hummus | hummus; humus | Hummus, commercial | 50 |
+Tofu | tofu | HOUSE FOODS Premium Firm Tofu | 125 |
+Tempeh | tempeh | Tempeh | 100 |
+Falafel | falafel | Falafel, home-prepared | 17 |
+Manzana | manzana | Apples, raw, with skin | 180 |
+Plátano | platano; banana; guineo | Bananas, raw | 120 |
+Naranja | naranja | Oranges, raw | 180 |
+Mandarina | mandarina; clementina | Tangerines, (mandarin oranges), raw | 80 |
+Pera | pera | Pears, raw | 170 |
+Melocotón | melocoton; durazno; nectarina; paraguayo | Peaches, yellow, raw | 150 |
+Ciruela | ciruela | Plums, raw | 65 |
+Albaricoque | albaricoque | Apricots, raw | 40 |
+Cerezas | cereza | Cherries, sweet, raw | 8 |
+Fresas | fresa; freson | Strawberries, raw | 15 |
+Arándanos | arandano | Blueberries, raw | 2 |
+Frambuesas | frambuesa | Raspberries, raw | 4 |
+Uvas | uva | Grapes, red or green (European type, such as Thompson seedless), raw | 5 |
+Sandía | sandia | Watermelon, raw | 250 | rodaja=250
+Melón | melon | Melons, cantaloupe, raw | 200 | rodaja=200
+Piña | pina | Pineapple, raw | 100 | rodaja=85
+Mango | mango | Mangos, raw | 200 |
+Kiwi | kiwi | Kiwifruit, green, raw | 75 |
+Papaya | papaya | Papayas, raw | 150 |
+Caqui | caqui | Persimmons, japanese, raw | 170 |
+Granada | granada | Pomegranates, raw | 150 |
+Higos | higo | Figs, raw | 50 |
+Limón | limon | Lemons, raw, without peel | 80 |
+Dátiles | datil | Dates, medjool | 24 |
+Pasas | pasa; uva pasa | Raisins, dark, seedless | 30 | punado=30
+Aguacate | aguacate; palta | Avocados, raw | 150 |
+Tomate | tomate | Tomatoes, red, ripe, raw | 120 |
+Lechuga | lechuga; ensalada; ensalada verde | Lettuce, green leaf, raw | 80 |
+Espinacas | espinaca | Spinach, raw | 80 |
+Rúcula | rucula | Arugula, raw | 40 |
+Cebolla | cebolla | Onions, raw | 110 |
+Ajo | ajo; diente ajo | Garlic, raw | 4 |
+Zanahoria | zanahoria | Carrots, raw | 70 |
+Pepino | pepino | Cucumber, with peel, raw | 200 |
+Pimiento | pimiento; pimiento rojo; pimiento verde | Peppers, sweet, red, raw | 150 |
+Brócoli | brocoli; brecol | Broccoli, raw | 200 |
+Coliflor | coliflor | Cauliflower, raw | 200 |
+Calabacín | calabacin | Squash, summer, zucchini, raw | 200 |
+Berenjena | berenjena | Eggplant, raw | 250 |
+Champiñones | champinon; seta | Mushrooms, white, raw | 18 |
+Espárragos | esparrago | Asparagus, cooked, boiled, drained | 16 |
+Alcachofa | alcachofa | Artichokes, (globe or french), cooked, boiled, drained | 100 |
+Judías verdes | judia verde; habichuela verde | Beans, snap, green, cooked, boiled | 200 |
+Col | col; repollo | Cabbage, raw | 150 |
+Calabaza | calabaza | Pumpkin, raw | 200 |
+Remolacha | remolacha | Beets, cooked, boiled, drained | 80 |
+Maíz dulce | maiz; maiz dulce | Corn, sweet, yellow, canned, drained solids | 70 | lata=140
+Almendras | almendra | Nuts, almonds | 1.2 | punado=30
+Nueces | nuez | Nuts, walnuts, english | 5 | punado=30
+Anacardos | anacardo | Nuts, cashew nuts, raw | 1.5 | punado=30
+Pistachos | pistacho | Nuts, pistachio nuts, raw | 0.7 | punado=30
+Avellanas | avellana | Nuts, hazelnuts or filberts | 1.4 | punado=30
+Cacahuetes | cacahuete; mani; cacahuate; fruto seco | Peanuts, all types, raw | 1 | punado=30
+Crema de cacahuete | crema cacahuete; mantequilla cacahuete; mantequilla mani; crema mani | Peanut Butter, smooth | 16 | cucharada=16,cucharadita=6
+Semillas de chía | chia; semilla chia | Seeds, chia seeds, dried | 10 | cucharada=10
+Pipas de girasol | pipa; pipa girasol | Seeds, sunflower seed kernels, dried | 30 |
+Azúcar | azucar | Sugars, granulated | 8 | cucharada=12,cucharadita=4,sobre=8
+Miel | miel | Honey | 15 | cucharada=20,cucharadita=7
+Mermelada | mermelada | Jams and preserves | 20 | cucharada=20
+Chocolate negro | chocolate; chocolate negro | Chocolate, dark, 70-85% cacao solids | 10 | onza=10
+Chocolate con leche | chocolate con leche | Candies, milk chocolate | 10 | onza=10
+Cacao en polvo | cacao; cacao polvo; cacao puro | Cocoa, dry powder, unsweetened | 10 | cucharada=6
+Crema de cacao y avellanas | nocilla; nutella; crema cacao | Chocolate-flavored hazelnut spread | 20 | cucharada=20
+Galletas | galleta | Cookies, butter | 8 |
+Cruasán | croissant; cruasan; curasan | Croissants, butter | 60 |
+Donut | donut; dona; rosquilla | Doughnuts, yeast-leavened, glazed | 55 |
+Bizcocho | bizcocho; tarta; pastel | Cake, sponge | 60 |
+Helado | helado; helado vainilla | Ice creams, vanilla | 70 | bola=60
+Arroz con leche | arroz con leche | Restaurant, Latino, arroz con leche (rice pudding) | 150 |
+Café solo | cafe; cafe solo; expreso; espresso; cafe americano | Beverages, coffee, brewed, espresso, restaurant-prepared | 40 | taza=40
+Té | te; te verde; infusion; manzanilla | Beverages, tea, black, brewed, prepared with tap water | 200 |
+Zumo de naranja | zumo; zumo naranja; jugo naranja | Orange juice, raw | 200 |
+Refresco de cola | cocacola; coca cola; cola; refresco | Beverages, carbonated, cola | 330 | lata=330
+Refresco de cola cero | cocacola zero; coca cola zero; coca cola cero; cocacola cero; refresco zero | Beverages, carbonated, low calorie, cola or pepper-type, with aspartame | 330 | lata=330
+Bebida energética | bebida energetica; red bull; redbull | Beverages, Energy drink, RED BULL | 250 | lata=250
+Vino tinto | vino; vino tinto | Alcoholic beverage, wine, table, red | 150 |
+Vino blanco | vino blanco | Alcoholic beverage, wine, table, white | 150 |
+Cerveza | cerveza; cana; birra; cana cerveza; tercio; tercio cerveza | Alcoholic beverage, beer, regular, all | 330 | lata=330,cana=200
+Ron, vodka o ginebra | ron; vodka; ginebra; whisky | Alcoholic beverage, distilled, vodka, 80 proof | 50 |
+Pizza de queso | pizza; pizza margarita; pizza queso | PIZZA HUT 12" Cheese Pizza, Hand-Tossed Crust | 300 | porcion=100
+Pizza de pepperoni | pizza pepperoni | PIZZA HUT 12" Pepperoni Pizza, Hand-Tossed Crust | 320 | porcion=105
+Hamburguesa con pan | hamburguesa | McDONALD'S, Hamburger | 110 |
+Hamburguesa con queso | hamburguesa con queso; hamburguesa queso | McDONALD'S, Cheeseburger | 120 |
+Lasaña | lasana; lasagna | Restaurant, Italian, lasagna with meat | 300 |
+Empanada de carne | empanada; empanada carne; empanadilla | Restaurant, Latino, empanadas, beef, prepared | 90 |
+Mayonesa | mayonesa; mahonesa | Salad dressing, mayonnaise | 15 | cucharada=14
+Kétchup | ketchup; catchup | Catsup | 15 | cucharada=17
+Mostaza | mostaza | Mustard, prepared, yellow | 10 |
+Salsa de soja | salsa soja | Soy sauce made from soy and wheat (shoyu) | 10 |
+Vinagre | vinagre | Vinegar, red wine | 10 |
+Tomate frito | tomate frito; salsa tomate; tomate triturado | Tomato products, canned, sauce | 60 |
+Pesto | pesto; salsa pesto | Sauce, pesto, ready-to-serve, refrigerated | 30 |
+Nata | nata; nata cocinar; crema leche | Cream, fluid, heavy whipping | 50 |
+Aceitunas | aceituna; oliva | Olives, pickled, canned or bottled, green | 4 |
+Palomitas | palomita | Snacks, popcorn, air-popped | 25 | bol=25
+Proteína en polvo | proteina; proteina polvo; proteina whey; whey; batido proteina; batido proteico | Beverages, Protein powder whey based | 30 | cacito=30,cazo=30,scoop=30
+Café con leche | cafe con leche; capuchino; cappuccino; latte | =Café solo:50+Leche entera:150 | 200 |
+Café cortado | cortado; cafe cortado | =Café solo:45+Leche entera:20 | 65 |
+Pan con tomate | pan con tomate; tostada con tomate; pan tomate | =Pan blanco:60+Tomate:35+Aceite de oliva:5 | 100 |
+Tortilla de patatas | tortilla patata; tortilla espanola; pincho tortilla | =Patata cocida:50+Huevo cocido:33+Cebolla:8+Aceite de oliva:9 | 150 | pincho=150,porcion=150
+Gazpacho | gazpacho; salmorejo | =Tomate:72+Pepino:10+Pimiento:8+Cebolla:4+Aceite de oliva:4+Vinagre:2 | 250 |
+Paella | paella; paella pollo; paella marisco | =Arroz blanco cocido:62+Pechuga de pollo cocinada:12+Gambas:6+Pimiento:8+Tomate:8+Aceite de oliva:4 | 300 | plato=300
+Guacamole | guacamole | =Aguacate:80+Tomate:10+Cebolla:7+Limón:3 | 50 |
+Agua | agua | =0 | 250 |

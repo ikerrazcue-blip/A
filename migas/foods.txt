@@ -1,0 +1,221 @@
+# Nombre|alias;alias|ficha USDA exacta|gramos por unidad|medida:g,medida:g|grupo
+Huevo|huevo;huevo crudo;huevo entero|Egg, whole, raw, fresh|50||huevo
+Huevo cocido|huevo cocido;huevo duro|Egg, whole, cooked, hard-boiled|50||huevo
+Huevo frito|huevo frito;huevo a la plancha|Egg, whole, cooked, fried|46||huevo
+Huevos revueltos|huevo revuelto;revuelto|Egg, whole, cooked, scrambled|55||huevo
+Tortilla francesa|tortilla francesa;omelette|Egg, whole, cooked, omelet|110||huevo
+Clara de huevo|clara;clara de huevo|Egg, white, raw, fresh|33||huevo
+Yema de huevo|yema;yema de huevo|Egg, yolk, raw, fresh|17||huevo
+Pechuga de pollo a la plancha|pollo;pechuga;pechuga de pollo;filete de pollo;pollo a la plancha|Chicken, breast, meat only, cooked, roasted|150|filete:120,loncha:20|pollo
+Muslo de pollo crudo|muslo de pollo;muslo;contramuslo;contramuslo de pollo|Chicken, dark meat, thigh, meat only, raw|120||pollo
+Alitas de pollo crudas|alita;alita de pollo|Chicken, wing, meat and skin, raw|45||pollo
+Nuggets de pollo|nugget;nugget de pollo|Chicken, nuggets, white meat, precooked, frozen|18||pollo
+Pechuga de pavo cocinada|pavo;pechuga de pavo;filete de pavo|Turkey, whole, breast, meat only, cooked|150|filete:120|pavo
+Fiambre de pavo|pavo en loncha;fiambre de pavo;jamon de pavo;loncha de pavo;pavo loncheado|Turkey breast, sliced, prepackaged|20|loncha:20|pavo
+Ternera picada 10 % grasa, cruda|carne picada;ternera picada;carne picada de ternera|Beef, ground, 90% lean meat / 10% fat, raw|125||ternera
+Filete de ternera a la plancha|ternera;filete de ternera;filete;bistec;carne de ternera;carne|Beef, top sirloin, steak, cooked, broiled|150|filete:150|ternera
+Hamburguesa de vacuno (solo carne)|hamburguesa de ternera;hamburguesa de vacuno;carne de hamburguesa|Beef, ground, 80% lean meat / 20% fat, patty, cooked|100||ternera
+Solomillo de cerdo cocinado|cerdo;solomillo de cerdo;lomo;lomo de cerdo;filete de cerdo|Pork, fresh, loin, tenderloin, cooked|120|filete:100,loncha:15|cerdo
+Beicon cocinado|beicon;bacon;panceta|Pork, cured, bacon, cooked, baked|10|loncha:10,tira:10|cerdo
+Jamón cocido|jamon york;jamon de york;jamon cocido;jamon dulce|Ham, sliced, regular (approximately 11% fat)|25|loncha:25|cerdo
+Chorizo fresco|chorizo|Sausage, pork, chorizo, link or ground, raw|60|rodaja:6,loncha:6|cerdo
+Salami|salami;salchichon|Salami, dry or hard, pork|30|rodaja:6,loncha:6|cerdo
+Mortadela|mortadela|Mortadella, beef, pork|25|loncha:25|cerdo
+Salchicha tipo frankfurt|salchicha;frankfurt|Frankfurter, pork|50||cerdo
+Morcilla|morcilla|Blood sausage|60|rodaja:15|cerdo
+Conejo guisado|conejo|Game meat, rabbit, domesticated, cooked, stewed|150||
+Pierna de cordero asada|cordero;pierna de cordero|Lamb, leg, sirloin half, cooked, roasted|150||
+Salmón cocinado|salmon;salmon a la plancha|Fish, salmon, Atlantic, farmed, cooked|150|filete:150,lomo:150|salmon
+Salmón crudo|salmon crudo;salmon fresco|Fish, salmon, Atlantic, farmed, raw|150|filete:150,lomo:150|salmon
+Atún en agua, lata|atun al natural;atun en agua;atun natural;lata de atun al natural|Fish, tuna, light, canned in water, without salt|56|lata:56|atun
+Atún en aceite escurrido|atun;atun en aceite;lata de atun|Fish, tuna, light, canned in oil, drained solids|52|lata:52|atun
+Atún fresco crudo|atun fresco;atun rojo|Fish, tuna, fresh, yellowfin, raw|150||atun
+Bacalao crudo|bacalao|Fish, cod, Atlantic, raw|150|filete:150,lomo:150|
+Merluza (merlán) cocinada|merluza;pescadilla;pescado blanco;pescado|Fish, whiting, mixed species, cooked, dry heat|150|filete:120,lomo:130|
+Sardinas en aceite|sardina;sardina en lata|Fish, sardine, Atlantic, canned in oil, drained solids with bone|20|lata:85|
+Anchoas en aceite|anchoa|Fish, anchovy, european, canned in oil, drained solids|4|lata:30|
+Boquerones crudos|boqueron|Fish, anchovy, european, raw|12||
+Trucha cruda|trucha|Fish, trout, rainbow, farmed, raw|180||
+Lenguado cocinado|lenguado;gallo|Fish, flatfish (flounder and sole species), cooked, dry heat|130|filete:130|
+Lubina cocinada|lubina;dorada|Fish, sea bass, mixed species, cooked, dry heat|150||
+Pez espada cocinado|pez espada;emperador|Fish, swordfish, cooked, dry heat|150|filete:150|
+Calamar crudo|calamar;sepia|Mollusks, squid, mixed species, raw|150||
+Pulpo cocido|pulpo|Mollusks, octopus, common, cooked, moist heat|120||
+Mejillones cocidos|mejillon|Mollusks, mussel, blue, cooked, moist heat|8|lata:70|
+Gambas cocidas|gamba;langostino;camaron|Crustaceans, shrimp, cooked|10||
+Palitos de surimi|surimi;palito de cangrejo;palito de surimi|Crustaceans, crab, alaska king, imitation, made from surimi|16||
+Arroz blanco cocido|arroz;arroz blanco;arroz cocido;arroz blanco cocido|Rice, white, long-grain, cooked|150|plato:200,bol:180,taza:158|arroz
+Arroz blanco crudo|arroz crudo;arroz seco;arroz blanco crudo;arroz en crudo|Rice, white, long-grain, raw|80|taza:185|arroz
+Arroz integral cocido|arroz integral;arroz integral cocido|Rice, brown, long-grain, cooked|150|plato:200,bol:180,taza:195|arroz
+Arroz integral crudo|arroz integral crudo;arroz integral seco|Rice, brown, long-grain, raw|80|taza:185|arroz
+Pasta cocida|pasta;macarron;espagueti;fideo;tallarin;pasta cocida;espiral|Pasta, cooked, without added salt|180|plato:220,bol:200,taza:140|pasta
+Pasta integral cocida|pasta integral;macarron integral;espagueti integral|Pasta, whole-wheat, cooked|180|plato:220,bol:200|pasta
+Pasta seca|pasta seca;pasta cruda;macarron crudo;espagueti crudo;pasta en seco|Pasta, dry|80||pasta
+Quinoa cocida|quinoa;quinoa cocida|Quinoa, cooked|150|taza:185|quinoa
+Quinoa cruda|quinoa cruda;quinoa seca|Quinoa, uncooked|70||quinoa
+Cuscús cocido|cuscus;couscous|Couscous, cooked|150|taza:157|
+Copos de avena|avena;copo de avena;harina de avena;porridge|Cereals, oats, regular and quick, not fortified, dry|40|cucharada:8,taza:80,puñado:25|
+Cereales de maíz|cereal;corn flakes;copo de maiz|Cereals ready-to-eat, RALSTON Corn Flakes|30|bol:40,taza:30,puñado:15|
+Granola casera|granola;muesli|Cereals ready-to-eat, granola, homemade|45|cucharada:10,puñado:30|
+Tortitas de arroz|tortita de arroz;tortita de maiz;tortita|Snacks, rice cakes, brown rice, plain, unsalted|8||
+Pan blanco de barra|pan;pan blanco;barra de pan;pan de barra;baguette|Bread, french or vienna|60|rebanada:30,trozo:40,barra:250|pan
+Pan de molde blanco|pan de molde;pan de sandwich|Bread, white|28|rebanada:28|pan
+Pan integral|pan integral;pan de molde integral;tostada integral|Bread, whole-wheat|32|rebanada:32|pan
+Pan de centeno|pan de centeno|Bread, rye|32|rebanada:32|pan
+Tostada de pan|tostada;pan tostado|Bread, french or vienna, toasted|30|rebanada:30|pan
+Pan de pita|pan de pita;pita|Bread, pita, white|60||pan
+Tortilla de trigo|tortilla de trigo;wrap;fajita|Tortillas, ready-to-bake or -fry, flour, refrigerated|45||
+Tortilla de maíz|tortilla de maiz|Tortillas, ready-to-bake or -fry, corn|26||
+Harina de trigo|harina;harina de trigo|Wheat flour, white, all-purpose|30|cucharada:8,taza:125|
+Patata cocida|patata;papa;patata cocida;patata hervida|Potatoes, boiled, cooked without skin, flesh, without salt|150||patata
+Patata asada|patata asada;patata al horno|Potatoes, baked, flesh, without salt|150||patata
+Puré de patata|pure de patata;pure|Potatoes, mashed, home-prepared, whole milk added|200|plato:210|patata
+Patatas fritas|patata frita|McDONALD'S, french fries|110|puñado:50|patata
+Patatas fritas de bolsa|patata de bolsa;patata chip;chip|Snacks, potato chips, plain, salted|30|puñado:20,bolsa:40|patata
+Boniato cocido|boniato;batata;camote|Sweet potato, cooked, boiled, without skin|150||
+Lentejas cocidas|lenteja;lenteja cocida|Lentils, mature seeds, cooked, boiled, without salt|200|plato:250,bote:240,taza:198|lenteja
+Lentejas secas|lenteja seca;lenteja cruda|Lentils, raw|70||lenteja
+Garbanzos cocidos|garbanzo;garbanzo cocido|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled|200|plato:250,bote:240,taza:164|
+Alubias blancas cocidas|alubia;judia blanca;faba|Beans, white, mature seeds, cooked, boiled|200|plato:250,bote:240|
+Alubias negras cocidas|alubia negra;frijol;frijol negro;judia negra|Beans, black, mature seeds, cooked, boiled|150|plato:250|
+Guisantes cocidos|guisante|Peas, green, cooked, boiled, drained|80|plato:200|
+Maíz dulce en lata|maiz;maiz dulce|Corn, sweet, yellow, canned, drained solids|60|lata:140|
+Edamame|edamame|Edamame, frozen, prepared|80||
+Tofu firme|tofu|Tofu, raw, firm, prepared with calcium sulfate|120||
+Tempeh|tempeh|Tempeh|100||
+Hummus|hummus;humus|Hummus, commercial|30|cucharada:15|
+Falafel|falafel|Falafel, home-prepared|17||
+Leche entera|leche entera|Milk, whole, 3.25% milkfat, with added vitamin D|200||leche
+Leche semidesnatada|leche;leche semidesnatada;leche semi|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D|200||leche
+Leche desnatada|leche desnatada|Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)|200||leche
+Bebida de soja|leche de soja;bebida de soja|SILK Plain, soymilk|200||leche
+Bebida de almendra sin azúcar|leche de almendra;bebida de almendra|Beverages, almond milk, unsweetened, shelf stable|200||leche
+Yogur natural|yogur;yogurt;yogur natural|Yogurt, plain, whole milk|125||yogur
+Yogur desnatado|yogur desnatado;yogur 0|Yogurt, plain, skim milk|125||yogur
+Yogur griego|yogur griego;yogurt griego|Yogurt, Greek, plain, whole milk|125|cucharada:20|yogur
+Yogur griego 0 %|yogur griego desnatado;yogur griego 0;yogur griego light|Yogurt, Greek, plain, nonfat|150|cucharada:20|yogur
+Queso fresco batido o skyr|queso fresco batido;queso batido;skyr|Yogurt, Greek, plain, nonfat|150|cucharada:20|yogur
+Kéfir|kefir|Kefir, lowfat, plain, LIFEWAY|200||
+Mozzarella|mozzarella;mozarela|Cheese, mozzarella, whole milk|30|loncha:20,bola:125,puñado:30|queso
+Parmesano|parmesano;queso rallado|Cheese, parmesan, grated|10|cucharada:5,puñado:20|queso
+Queso cheddar|cheddar;queso cheddar|Cheese, cheddar|25|loncha:20|queso
+Queso gouda o de barra|queso;queso en loncha;gouda;queso de barra|Cheese, gouda|25|loncha:20|queso
+Queso curado de oveja o cabra|queso curado;queso manchego;manchego;queso semicurado|Cheese, goat, semisoft type|30|loncha:15,cuña:30|queso
+Queso de cabra tierno|queso de cabra;rulo de cabra|Cheese, goat, soft type|30|rodaja:20|queso
+Queso cottage|cottage;queso cottage;requeson|Cheese, cottage, lowfat, 2% milkfat|100|cucharada:25|queso
+Queso de untar|queso crema;queso de untar;philadelphia|Cheese, cream|20|cucharada:15|queso
+Queso feta|feta;queso feta|Cheese, feta|30||queso
+Queso brie|brie;queso brie|Cheese, brie|30||queso
+Mantequilla|mantequilla|Butter, salted|10|cucharada:14,cucharadita:5|
+Nata para montar|nata|Cream, fluid, heavy whipping|30|cucharada:15|
+Aceite de oliva|aceite;aceite de oliva;aove|Oil, olive, salad or cooking|10|cucharada:13.5,cucharadita:4.5,chorro:8|
+Aceite de girasol|aceite de girasol|Oil, sunflower, linoleic, (approx. 65%)|10|cucharada:13.6,cucharadita:4.5,chorro:8|
+Mayonesa|mayonesa;mahonesa|Salad dressing, mayonnaise|14|cucharada:14,cucharadita:5|
+Kétchup|ketchup;catsup|Catsup|15|cucharada:17|
+Mostaza|mostaza|Mustard, prepared, yellow|8|cucharada:15,cucharadita:5|
+Salsa de soja|salsa de soja|Soy sauce made from soy and wheat (shoyu)|10|cucharada:16|
+Salsa de tomate|salsa de tomate;tomate frito|Tomato products, canned, sauce|50|cucharada:15|
+Tomate triturado|tomate triturado|Tomatoes, crushed, canned|100|bote:400|
+Pesto|pesto|Sauce, pesto, ready-to-serve, refrigerated|30|cucharada:16|
+Vinagre|vinagre|Vinegar, red wine|10|cucharada:15|
+Manzana|manzana|Apples, raw, with skin|180||
+Plátano|platano;banana;banano|Bananas, raw|118||
+Naranja|naranja|Oranges, raw|150||
+Mandarina|mandarina;clementina|Tangerines, (mandarin oranges), raw|80||
+Pera|pera|Pears, raw|170||
+Melocotón|melocoton;durazno;nectarina|Peaches, yellow, raw|150||
+Ciruela|ciruela|Plums, raw|66||
+Albaricoque|albaricoque|Apricots, raw|35||
+Cerezas|cereza|Cherries, sweet, raw|8|puñado:80,bol:140|
+Sandía|sandia|Watermelon, raw|250|rodaja:250,trozo:200|
+Melón|melon|Melons, honeydew, raw|200|rodaja:180,trozo:150|
+Piña|piña|Pineapple, raw|150|rodaja:85|
+Mango|mango|Mangos, raw|200||
+Kiwi|kiwi|Kiwifruit, green, raw|70||
+Fresas|fresa;frutilla|Strawberries, raw|14|puñado:80,bol:150,taza:150|
+Arándanos|arandano|Blueberries, raw|2|puñado:50,bol:140,taza:148|
+Frambuesas|frambuesa|Raspberries, raw|4|puñado:50,taza:123|
+Uvas|uva|Grapes, red or green (European type, such as Thompson seedless), raw|5|puñado:80,racimo:150|
+Granada|granada|Pomegranates, raw|180||
+Higos|higo;breva|Figs, raw|50||
+Dátil|datil|Dates, medjool|24||
+Pasas|pasa;uva pasa|Raisins, dark, seedless|20|puñado:30,cucharada:10|
+Papaya|papaya|Papayas, raw|200||
+Caqui|caqui|Persimmons, japanese, raw|168||
+Limón|limon|Lemons, raw, without peel|60||
+Aguacate|aguacate;palta|Avocados, raw|150||
+Aceitunas verdes|aceituna;oliva|Olives, pickled, canned or bottled, green|4|puñado:30|
+Coco|coco|Nuts, coconut meat, raw|40||
+Plátano macho crudo|platano macho|Plantains, yellow, raw|180||
+Tomate|tomate|Tomatoes, red, ripe, raw|120|rodaja:20|
+Tomates cherry|tomate cherry;cherry|Tomatoes, red, ripe, raw|15|puñado:80|
+Lechuga|lechuga;ensalada;ensalada verde|Lettuce, cos or romaine, raw|60|plato:100,bol:80,puñado:25,hoja:8|
+Cebolla|cebolla|Onions, raw|110||
+Ajo|ajo;diente de ajo|Garlic, raw|3||
+Zanahoria|zanahoria|Carrots, raw|70||
+Pepino|pepino|Cucumber, with peel, raw|200||
+Pimiento rojo|pimiento;pimiento rojo|Peppers, sweet, red, raw|120||
+Pimiento verde|pimiento verde|Peppers, sweet, green, raw|100||
+Brócoli|brocoli;brecol|Broccoli, raw|150|plato:250|
+Coliflor|coliflor|Cauliflower, raw|150|plato:250|
+Espinacas|espinaca|Spinach, raw|60|puñado:30,plato:180|
+Calabacín|calabacin|Squash, summer, zucchini, raw|200||
+Berenjena|berenjena|Eggplant, raw|250||
+Champiñones|champiñon;seta|Mushrooms, white, raw|18|puñado:70,plato:150|
+Espárragos|esparrago|Asparagus, raw|16||
+Alcachofa cocida|alcachofa|Artichokes, (globe or french), cooked, boiled, drained|80||
+Judías verdes cocidas|judia verde|Beans, snap, green, cooked, boiled|150|plato:220|
+Repollo|repollo;col|Cabbage, raw|100|plato:200|
+Calabaza|calabaza|Pumpkin, raw|200||
+Remolacha cocida|remolacha|Beets, cooked, boiled, drained|80||
+Puerro|puerro|Leeks, (bulb and lower leaf-portion), raw|90||
+Rúcula|rucula|Arugula, raw|30|puñado:15|
+Kale|kale|Kale, raw|60||
+Almendras|almendra|Nuts, almonds|1.2|puñado:30|
+Nueces|nuez|Nuts, walnuts, english|5|puñado:30|
+Anacardos|anacardo|Nuts, cashew nuts, raw|1.5|puñado:30|
+Pistachos sin cáscara|pistacho|Nuts, pistachio nuts, raw|0.7|puñado:30|
+Avellanas|avellana|Nuts, hazelnuts or filberts|1.3|puñado:30|
+Cacahuetes|cacahuete;mani|Peanuts, all types, raw|1|puñado:30|
+Frutos secos (almendra)|fruto seco|Nuts, almonds|30|puñado:30|
+Crema de cacahuete|crema de cacahuete;mantequilla de cacahuete;mantequilla de mani|Peanut Butter, smooth|16|cucharada:16,cucharadita:6|
+Semillas de chía|chia;semilla de chia|Seeds, chia seeds, dried|10|cucharada:12,cucharadita:4|
+Pipas de girasol|pipa;pipa de girasol|Seeds, sunflower seed kernels, dried|30|puñado:30,cucharada:9|
+Semillas de lino|lino;semilla de lino|Seeds, flaxseed|10|cucharada:10|
+Azúcar|azucar|Sugars, granulated|4|cucharada:12.5,cucharadita:4,sobre:8|
+Miel|miel|Honey|10|cucharada:21,cucharadita:7|
+Mermelada|mermelada|Jams and preserves|20|cucharada:20,cucharadita:7|
+Chocolate negro 70-85 %|chocolate negro;chocolate|Chocolate, dark, 70-85% cacao solids|10|onza:10,tableta:100|chocolate
+Chocolate con leche|chocolate con leche|Candies, milk chocolate|10|onza:10,tableta:100|chocolate
+Cacao puro en polvo|cacao;cacao puro|Cocoa, dry powder, unsweetened|5|cucharada:5|chocolate
+Crema de avellanas y cacao|nutella;nocilla;crema de cacao|Chocolate-flavored hazelnut spread|15|cucharada:19|chocolate
+Galletas de mantequilla|galleta|Cookies, butter|7||
+Galletas con chocolate|galleta de chocolate|Cookies, chocolate chip, higher fat|12||
+Cruasán|croissant;cruasan|Croissants, butter|57||
+Dónut glaseado|donut;donut glaseado|Doughnuts, yeast-leavened, glazed|60||
+Magdalena de arándanos|magdalena;muffin|Muffins, blueberry|60||
+Bizcocho|bizcocho|Cake, sponge|50|trozo:50|
+Tarta de queso|tarta de queso|Cake, cheesecake|100|trozo:100|
+Gofre|gofre|Waffles, plain|75||
+Tortitas americanas|tortita americana;pancake;panqueque|Pancakes, plain|40||
+Helado de vainilla|helado|Ice creams, vanilla|66|bola:66|
+Arroz con leche|arroz con leche|Restaurant, Latino, arroz con leche (rice pudding)|150||
+Natillas de vainilla|natilla;pudin|Puddings, vanilla|125||
+Palomitas|palomita|Snacks, popcorn, air-popped|25|bol:25,puñado:8|
+Pizza de queso|pizza;pizza margarita;pizza de queso|PAPA JOHN'S 14" Cheese Pizza, Original Crust|350|porcion:110,trozo:110|pizza
+Pizza de pepperoni|pizza de pepperoni;pizza pepperoni|PAPA JOHN'S 14" Pepperoni Pizza, Original Crust|350|porcion:115,trozo:115|pizza
+Hamburguesa con pan|hamburguesa|McDONALD'S, Hamburger|105||hamburguesa
+Hamburguesa con queso|hamburguesa con queso;cheeseburger|McDONALD'S, Cheeseburger|119||hamburguesa
+Lasaña de carne|lasaña|Restaurant, Italian, lasagna with meat|300|plato:300|
+Empanadilla de carne|empanadilla;empanada|Restaurant, Latino, empanadas, beef, prepared|90||
+Proteína whey en polvo|proteina;whey;proteina en polvo;batido de proteina;proteina whey|Beverages, Protein powder whey based|30|cacito:30,scoop:30,cucharada:10|
+Café solo|cafe;cafe solo;espresso;cafe americano|Beverages, coffee, brewed, espresso, restaurant-prepared|30|taza:150,vaso:150|
+Té|te;te verde;infusion;manzanilla|Beverages, tea, black, brewed, prepared with tap water|240||
+Zumo de naranja|zumo de naranja;zumo;jugo de naranja|Orange juice, raw|200||
+Refresco de cola|coca cola;cocacola;cola;refresco|Beverages, carbonated, cola|330|lata:330|
+Cola cero|coca cola zero;coca cola cero;cola zero;cola light;coca cola light;cocacola zero|Beverages, carbonated, low calorie, cola or pepper-type, with aspartame|330|lata:330|
+Bebida energética|red bull;bebida energetica;monster|Beverages, Energy drink, RED BULL|250|lata:250|
+Vino tinto|vino;vino tinto|Alcoholic beverage, wine, table, red|150|copa:150|
+Vino blanco|vino blanco|Alcoholic beverage, wine, table, white|150|copa:150|
+Cerveza|cerveza;caña|Alcoholic beverage, beer, all|330|lata:330,caña:200,tercio:330,botellin:200|
+Ron, vodka o ginebra|ron;vodka;ginebra|Alcoholic beverage, distilled, rum, 80 proof|50|copa:50,chupito:40|

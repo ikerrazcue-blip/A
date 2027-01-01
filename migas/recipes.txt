@@ -1,0 +1,13 @@
+# Nombre|alias|gramos por unidad|medidas|Alimento:g,...|peso final del plato
+Café con leche|cafe con leche;cortado;cafe latte|200|taza:200,vaso:200|Café solo:50,Leche semidesnatada:150|200
+Tortilla de patatas|tortilla de patata;tortilla española;pincho de tortilla|130|pincho:130,porcion:130,trozo:130|Patata cocida:500,Huevo:300,Cebolla:100,Aceite de oliva:50|900
+Gazpacho|gazpacho;salmorejo|250|vaso:200,plato:250,bol:250|Tomate:700,Pepino:100,Pimiento verde:60,Ajo:3,Aceite de oliva:40,Pan blanco de barra:40|1000
+Pan con tomate|pan con tomate;tostada con tomate;pan tumaca|85||Tostada de pan:40,Tomate:40,Aceite de oliva:5|85
+Paella de pollo|paella|350|plato:350|Arroz blanco cocido:600,Muslo de pollo crudo:300,Pimiento rojo:80,Judías verdes cocidas:80,Salsa de tomate:60,Aceite de oliva:50|1100
+Lentejas guisadas con chorizo|lenteja con chorizo;lenteja estofada;lenteja guisada|300|plato:300|Lentejas cocidas:600,Chorizo fresco:80,Patata cocida:150,Zanahoria:80,Cebolla:80,Aceite de oliva:25|1200
+Ensaladilla rusa|ensaladilla;ensaladilla rusa|200|plato:200,tapa:100|Patata cocida:400,Zanahoria:80,Guisantes cocidos:60,Atún en aceite escurrido:100,Huevo cocido:100,Mayonesa:120|860
+Macarrones con tomate|macarron con tomate;pasta con tomate;espagueti con tomate|300|plato:300|Pasta cocida:220,Salsa de tomate:70,Aceite de oliva:5|295
+Pasta boloñesa|pasta boloñesa;espagueti a la boloñesa;macarron con carne;macarron a la boloñesa|330|plato:330|Pasta cocida:200,Salsa de tomate:70,Ternera picada 10 % grasa, cruda:70,Aceite de oliva:5|325
+Guacamole|guacamole|50|cucharada:15|Aguacate:300,Tomate:60,Cebolla:30,Limón:20|410
+Sándwich mixto|sandwich mixto;sandwich de jamon y queso;bikini|130||Pan de molde blanco:56,Jamón cocido:35,Queso gouda o de barra:30,Mantequilla:5|124
+Arroz a la cubana|arroz a la cubana|350|plato:350|Arroz blanco cocido:200,Huevo frito:46,Salsa de tomate:80,Aceite de oliva:5|331
