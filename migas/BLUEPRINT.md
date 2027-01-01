@@ -8,6 +8,7 @@ Alcance: solo información pública, vista en resultados de búsqueda el 2027-01
 | DOC-1 | Resumen de búsqueda de fitia.app (funcionalidades, gratis vs Premium) | De apoyo |
 | DOC-2 | Resumen de búsqueda de App Store y reseñas | De apoyo |
 | USR-1 | Descripción de la lista y el audio dada por el usuario | Directa |
+| UI-1 | Siete capturas aportadas por el usuario, 2027-01-01 | Directa; solo muestran que el control existe |
 
 | Función | Estado | Evidencia | En Migas |
 |---|---|---|---|
@@ -17,7 +18,8 @@ Alcance: solo información pública, vista en resultados de búsqueda el 2027-01
 | Calorías y macros diarios | Inferida | DOC-2 | Sí |
 | Planes de comidas | Inferida, Premium | DOC-1, DOC-2 | Menú sencillo ajustado a calorías |
 | Alimentos propios | Inferida | DOC-1 | Sí |
-| Código de barras, foto, Apple Health, coach, lista de la compra | Inferida | DOC-1, DOC-2 | No |
+| Agua, pasos, ejercicio, suplementos, notas, rango de peso, racha | Observada en capturas del usuario (UI-1) | Sí, con diseño propio; pasos a mano |
+| Código de barras, foto, sincronización de salud, coach, lista de la compra | Inferida; la sincronización, observada (UI-1) | No |
 | Fórmulas internas, pantallas, API | Desconocida | – | Diseño propio |
 
 ## Reglas de Migas
